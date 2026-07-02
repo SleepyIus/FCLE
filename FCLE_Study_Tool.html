@@ -12,30 +12,34 @@ html,body{height:100%;font-family:'Source Sans 3',sans-serif;background:var(--bg
 body{display:flex;overflow:hidden;height:100%}
 button{font-family:inherit;cursor:pointer}
 .layout{display:flex;width:100%;height:100%;overflow:hidden}
-.sidebar{width:270px;background:var(--sf);border-right:1px solid var(--bd);display:flex;flex-direction:column;overflow:hidden;flex-shrink:0}
-.sb-head{padding:22px 20px 16px;border-bottom:1px solid var(--bd);flex-shrink:0}
-a.back{display:inline-flex;align-items:center;gap:5px;text-decoration:none;color:var(--t3);font-size:12px;font-weight:500;margin-bottom:14px;transition:.2s}
+.sidebar{width:292px;background:radial-gradient(circle at 10% 0%,rgba(26,80,192,.10),transparent 34%),radial-gradient(circle at 92% 16%,rgba(26,122,64,.10),transparent 30%),var(--bg);border-right:1px solid var(--bd);display:flex;flex-direction:column;overflow:hidden;flex-shrink:0;padding:14px;gap:12px}
+.sb-head{padding:16px;border:1px solid var(--bd);border-radius:18px;background:rgba(232,228,218,.76);box-shadow:0 16px 40px rgba(55,42,25,.12);backdrop-filter:blur(8px);flex-shrink:0}
+[data-theme="dark"] .sb-head{background:rgba(17,24,39,.78)}
+a.back{display:inline-flex;align-items:center;gap:5px;text-decoration:none;color:var(--t3);font-size:12px;font-weight:800;margin-bottom:14px;transition:.2s}
 a.back:hover{color:var(--bl)}
-.sb-course{font-family:'Playfair Display',serif;font-size:22px;font-weight:900;color:var(--bl);line-height:1;margin-bottom:3px}
+.sb-course{font-family:'Playfair Display',serif;font-size:24px;font-weight:900;color:var(--bl);line-height:1;margin-bottom:3px}
 .sb-sub{font-size:10px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--t3);margin-bottom:14px}
-.thbtn{background:var(--s2);border:1px solid var(--bd);border-radius:7px;padding:6px 12px;font-size:12px;font-weight:600;color:var(--t2);display:inline-flex;align-items:center;gap:5px;transition:.2s;margin-bottom:6px;cursor:pointer;font-family:inherit;white-space:nowrap}
+.thbtn{background:var(--s2);border:1px solid var(--bd);border-radius:12px;padding:10px 13px;font-size:13px;font-weight:900;color:var(--t2);display:inline-flex;align-items:center;gap:5px;transition:.2s;margin-bottom:6px;cursor:pointer;font-family:inherit;white-space:nowrap}
 .thbtn:hover{border-color:var(--bl);color:var(--bl)}
-.thbtn:hover{border-color:var(--bl);color:var(--bl)}
-.fbtn-s{width:100%;background:var(--bl);border:1px solid var(--bl);border-radius:7px;padding:7px 10px;font-size:12px;font-weight:700;color:#fff;display:flex;align-items:center;gap:6px;transition:.2s;cursor:pointer;font-family:inherit;margin-bottom:8px}
+.fbtn-s{width:100%;background:linear-gradient(135deg,var(--bl),#2f67d2);border:1px solid var(--bl);border-radius:14px;padding:13px 14px;font-size:14px;font-weight:900;color:#fff;display:flex;align-items:center;gap:6px;transition:.2s;cursor:pointer;font-family:inherit;margin-bottom:10px;min-height:52px;box-shadow:0 12px 24px rgba(26,80,192,.2)}
 .fbtn-s:hover{opacity:.85}
-.feedback-side{width:100%;background:var(--s2);border:1px solid var(--bd);border-radius:7px;padding:7px 10px;font-size:12px;font-weight:800;color:var(--tx);display:flex;align-items:center;gap:6px;text-decoration:none;transition:.2s;margin-bottom:8px}
+.timeline-side{width:100%;background:linear-gradient(135deg,rgba(26,122,64,.17),rgba(184,134,11,.14));border:1px solid rgba(26,122,64,.28);border-radius:14px;padding:13px 14px;font-size:14px;font-weight:900;color:var(--tx);display:flex;align-items:center;gap:6px;text-decoration:none;transition:.2s;margin-bottom:10px;min-height:52px}
+.timeline-side:hover{border-color:var(--gn);color:var(--gn)}
+.feedback-side{width:100%;background:rgba(221,216,204,.78);border:1px solid var(--bd);border-radius:14px;padding:13px 14px;font-size:14px;font-weight:900;color:var(--tx);display:flex;align-items:center;gap:6px;text-decoration:none;transition:.2s;margin-bottom:10px;min-height:52px}
 .feedback-side:hover{border-color:var(--bl);color:var(--bl)}
-.srch{padding:10px 14px;border-bottom:1px solid var(--bd);flex-shrink:0}
-.srch input{width:100%;background:var(--s2);border:1px solid var(--bd);border-radius:8px;color:var(--tx);font-family:inherit;font-size:13px;padding:8px 11px;outline:none}
+.srch{padding:0;margin:0 2px;flex-shrink:0}
+.srch input{width:100%;background:rgba(232,228,218,.82);border:1px solid var(--bd);border-radius:16px;color:var(--tx);font-family:inherit;font-size:15px;padding:13px 14px;outline:none;box-shadow:0 10px 24px rgba(55,42,25,.08)}
+[data-theme="dark"] .srch input{background:rgba(17,24,39,.88)}
 .srch input:focus{border-color:var(--bl)}
 .srch input::placeholder{color:var(--t3)}
-nav{flex:1;overflow-y:auto;padding:6px 0 24px}
+nav{flex:1;overflow-y:auto;padding:0 2px 24px}
 nav::-webkit-scrollbar{width:3px}
 nav::-webkit-scrollbar-thumb{background:var(--bd)}
 .sl{padding:14px 18px 5px;font-size:10px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--t3)}
-.ni{display:flex;align-items:center;gap:10px;padding:7px 18px;font-size:13.5px;color:var(--t2);cursor:pointer;transition:.15s;border-left:2px solid transparent}
-.ni:hover{background:var(--s2);color:var(--tx)}
-.ni.on{color:var(--tx);border-left-color:var(--bl);background:rgba(79,142,247,.07);font-weight:600}
+.ni{display:flex;align-items:center;gap:10px;margin:4px 0 4px 10px;padding:10px 12px;font-size:13.5px;color:var(--t2);cursor:pointer;transition:.15s;border:1px solid transparent;border-radius:12px;background:rgba(232,228,218,.5)}
+[data-theme="dark"] .ni{background:rgba(17,24,39,.52)}
+.ni:hover{border-color:var(--bd);background:var(--sf);color:var(--tx)}
+.ni.on{color:var(--tx);border-color:var(--bd);background:var(--sf);box-shadow:inset 4px 0 0 var(--bl);font-weight:600}
 .ni.done::after{content:'✓';margin-left:auto;color:var(--gn);font-weight:800;font-size:12px}
 .ni.hid{display:none}
 .main{flex:1;overflow-y:auto;display:flex;flex-direction:column}
@@ -186,16 +190,28 @@ nav::-webkit-scrollbar-thumb{background:var(--bd)}
 .mob-open{width:34px;height:34px;border-radius:7px;border:1px solid var(--bd);background:var(--s2);color:var(--tx);font-size:16px;display:flex;align-items:center;justify-content:center;cursor:pointer;flex-shrink:0}
 .mob-title{font-family:'Playfair Display',serif;font-size:15px;font-weight:700;color:var(--bl)}
 .sb-close{display:none;width:28px;height:28px;border-radius:6px;border:1px solid var(--bd);background:var(--s2);color:var(--t2);font-size:14px;cursor:pointer;align-items:center;justify-content:center;flex-shrink:0}
-.comp-header{display:flex;align-items:center;justify-content:space-between;padding:10px 18px 6px;cursor:pointer;user-select:none;transition:.15s;gap:8px}
-.comp-header:hover{background:var(--s2)}
-.comp-title{font-size:10px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--t3);display:flex;align-items:center;gap:8px;flex:1}
-.comp-arrow{font-size:9px;color:var(--t2);transition:transform .25s;flex-shrink:0;line-height:1}
+.comp-header{display:flex;align-items:center;justify-content:flex-start;margin:0 0 10px;padding:14px 15px;border:1px solid var(--bd);border-radius:16px;background:rgba(232,228,218,.78);box-shadow:0 10px 22px rgba(55,42,25,.08);cursor:pointer;user-select:none;transition:.15s;gap:8px}
+[data-theme="dark"] .comp-header{background:rgba(17,24,39,.84)}
+.comp-header:hover{transform:translateY(-1px);background:var(--sf)}
+.comp-header.ch1{border-color:rgba(192,24,42,.32);box-shadow:inset 5px 0 0 #c0182a,0 10px 22px rgba(55,42,25,.08)}
+.comp-header.ch2{border-color:rgba(26,80,192,.32);box-shadow:inset 5px 0 0 #1a50c0,0 10px 22px rgba(55,42,25,.08)}
+.comp-header.ch3{border-color:rgba(26,122,64,.32);box-shadow:inset 5px 0 0 #1a7a40,0 10px 22px rgba(55,42,25,.08)}
+.comp-header.ch4{border-color:rgba(184,134,11,.36);box-shadow:inset 5px 0 0 #b8860b,0 10px 22px rgba(55,42,25,.08)}
+.comp-title{font-size:11px;font-weight:900;letter-spacing:.08em;text-transform:uppercase;color:var(--tx);display:flex;align-items:center;gap:8px;flex:1;line-height:1.35}
+.comp-arrow{font-size:11px;color:var(--tx);transition:transform .25s;flex-shrink:0;line-height:1;margin-right:2px}
 .comp-arrow.open{transform:rotate(90deg)}
 .comp-arrow:not(.open){transform:rotate(0deg)}
-.comp-group{overflow:hidden;transition:max-height .28s ease}
+.comp-group{overflow:hidden;transition:max-height .28s ease;margin:-6px 0 12px 12px;border-left:1px solid var(--bd)}
 .comp-group.closed{max-height:0!important}
-.mob-hint{display:none;font-family:'Playfair Display',serif;font-size:22px;font-weight:700;color:var(--tx);text-align:center;padding:14px 16px 6px;border-top:1px solid var(--bd)}
-.mob-legend{display:none;flex-wrap:wrap;justify-content:center;gap:8px 16px;padding:0 16px 12px;}
+.mob-hint{display:block;font-family:'Playfair Display',serif;font-size:22px;font-weight:700;color:var(--tx);text-align:center;padding:14px 16px 8px;border-top:1px solid var(--bd)}
+.mob-legend{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;padding:0 0 2px;}
+.ml-dot{width:9px;height:9px;border-radius:50%;display:inline-block;flex-shrink:0}
+.mob-chip{border:1px solid var(--bd);background:var(--s2);color:var(--tx);border-radius:999px;padding:7px 10px;font-size:12px;font-weight:900;display:inline-flex;align-items:center;gap:6px;min-height:34px;box-shadow:0 8px 18px rgba(55,42,25,.06)}
+.mob-chip.mc1{border-color:rgba(192,24,42,.36);background:rgba(192,24,42,.09)}
+.mob-chip.mc2{border-color:rgba(26,80,192,.36);background:rgba(26,80,192,.09)}
+.mob-chip.mc3{border-color:rgba(26,122,64,.36);background:rgba(26,122,64,.09)}
+.mob-chip.mc4{border-color:rgba(184,134,11,.42);background:rgba(184,134,11,.11)}
+.mob-chip:hover{transform:translateY(-1px)}
 .overlay{display:none;position:fixed;inset:0;z-index:99;background:rgba(0,0,0,.5);backdrop-filter:blur(3px)}
 .overlay.show{display:block}
 
@@ -217,27 +233,33 @@ nav::-webkit-scrollbar-thumb{background:var(--bd)}
 .modal-nav::-webkit-scrollbar-thumb{background:var(--bd)}
 
 @media(max-width:900px){
-  body{flex-direction:column}
+  body{flex-direction:column;background:linear-gradient(180deg,var(--bg),var(--s2))}
   .layout{flex:1;overflow:hidden}
-  /* Sidebar fills the full screen on mobile */
   .sidebar{
     width:100%!important;
     border-right:none;
     flex:1;
-    overflow:hidden
+    overflow:hidden;
+    background:
+      radial-gradient(circle at 10% 0%,rgba(26,80,192,.12),transparent 34%),
+      radial-gradient(circle at 92% 16%,rgba(26,122,64,.12),transparent 30%),
+      var(--bg);
+    padding:12px
   }
-  /* Hide the main content area (welcome screen) on mobile — popup handles content */
   .main{display:none!important}
   .mob-hint{display:block}
   .mob-legend{display:flex}
-  .ml-dot{width:8px;height:8px;border-radius:50%;display:inline-block;margin-right:5px;flex-shrink:0}
-  .mob-legend span{display:flex;align-items:center;font-size:12px;color:var(--t2)}
-  /* Make sb-head more compact */
-  .sb-head{padding:14px 16px 12px}
-  .sb-course{font-size:18px}
+  .sb-head{padding:16px}
+  .sb-course{font-size:24px}
   .sb-sub{font-size:10px;margin-bottom:10px}
-  .thbtn,.fbtn-s{padding:8px 12px;font-size:12px}
-  /* Popup fills most of the screen */
+  .mob-hint{font-size:30px;line-height:1;padding:18px 16px 10px;border-top:1px solid var(--bd)}
+  .srch{margin:0 2px 12px}
+  .srch input{padding:15px 16px;font-size:16px}
+  nav{padding:0 2px 28px}
+  .comp-header{padding:15px 16px}
+  .comp-title{font-size:12px;color:var(--tx);letter-spacing:.08em}
+  .comp-arrow{font-size:12px;margin-right:4px;color:var(--tx)}
+  .ni{padding:11px 13px;font-size:14px}
   .tpopup{width:96vw;max-height:92vh;border-radius:16px}
   .tpopup-head{padding:16px 16px 0}
   #ttitle{font-size:20px}
@@ -265,13 +287,14 @@ nav::-webkit-scrollbar-thumb{background:var(--bd)}
         <div class="sb-course"><span style="color:var(--tx)">FCLE</span> <span style="color:#1a50c0">Study Hub</span></div>
       </div>
       <button class="fbtn-s" onclick="openFinals()">📋&nbsp;&nbsp;Review Guide</button>
+      <a class="timeline-side" href="FCLE_Timeline.html">⏳&nbsp;&nbsp;Interactive Timeline</a>
       <a class="feedback-side" href="mailto:abrahab@phsc.edu?subject=Recommendations%20for%20the%20FCLE%20Study%20Hub&body=Hello%2C%0A%0AThank%20you%20for%20taking%20a%20moment%20to%20help%20improve%20the%20FCLE%20Study%20Hub.%20Please%20fill%20out%20any%20sections%20that%20apply.%0A%0AWhich%20class%20did%20you%20take%3F%20Type%201%20for%20American%20Federal%20Government%20or%202%20for%20American%20History.%0A%5BType%201%20or%202%20here%5D%0A%0AWhich%20section%20were%20you%20using%3F%0A%5BStudy%20Tool%20%2F%20Flashcards%20%2F%20Timeline%20%2F%20Review%20Guide%20%2F%20Not%20sure%5D%0A%0AWhat%20did%20you%20like%3F%0A%5BType%20here%5D%0A%0AWhat%20did%20you%20not%20like%20or%20find%20frustrating%3F%0A%5BType%20here%5D%0A%0AWhat%20could%20we%20improve%3F%0A%5BType%20here%5D%0A%0AWhat%20content%2C%20examples%2C%20or%20features%20should%20we%20add%3F%0A%5BType%20here%5D%0A%0AOther%20comment(s)%20%2F%20recommendation(s)%3A%0A%5BType%20here%5D%0A%0AOptional%20name%20or%20section%3A%0A%5BType%20here%5D%0A">✉&nbsp;&nbsp;Help improve the hub</a>
       <div class="mob-hint">Select a Topic Below</div>
       <div class="mob-legend">
-        <span><span class="ml-dot" style="background:#c0182a"></span>Civic Foundations</span>
-        <span><span class="ml-dot" style="background:#1a50c0"></span>The Constitution</span>
-        <span><span class="ml-dot" style="background:#1a7a40"></span>Founding Documents</span>
-        <span><span class="ml-dot" style="background:#b8860b"></span>Laws, Treaties &amp; Cases</span>
+        <button type="button" class="mob-chip mc1" onclick="openCompFromChip(1)"><span class="ml-dot" style="background:#c0182a"></span>Civic Foundations</button>
+        <button type="button" class="mob-chip mc2" onclick="openCompFromChip(2)"><span class="ml-dot" style="background:#1a50c0"></span>Constitution</button>
+        <button type="button" class="mob-chip mc3" onclick="openCompFromChip(3)"><span class="ml-dot" style="background:#1a7a40"></span>Founding</button>
+        <button type="button" class="mob-chip mc4" onclick="openCompFromChip(4)"><span class="ml-dot" style="background:#b8860b"></span>Laws &amp; Cases</button>
       </div>
     </div>
     <div class="srch"><input id="srch" type="text" placeholder="Search topics or keywords…" oninput="filterNav(this.value)"></div>
@@ -811,6 +834,7 @@ const DOT_COLORS = {1:'#c0182a',2:'#1a50c0',3:'#1a7a40',4:'#b8860b'};
 function toggleComp(id) {
   const grp = document.getElementById('cg'+id);
   const arrow = document.getElementById('ca'+id);
+  if (!grp || !arrow) return;
   const isOpen = !grp.classList.contains('closed');
   if (isOpen) {
     grp.style.maxHeight = grp.scrollHeight + 'px';
@@ -825,6 +849,14 @@ function toggleComp(id) {
     arrow.classList.add('open');
     setTimeout(() => { grp.style.maxHeight = 'none'; }, 300);
   }
+}
+
+function openCompFromChip(id) {
+  const grp = document.getElementById('cg' + id);
+  const header = document.querySelector(`.comp-header[data-comp="c${id}"]`);
+  if (!grp || !header) return;
+  if (grp.classList.contains('closed')) toggleComp(id);
+  setTimeout(() => header.scrollIntoView({ behavior: 'smooth', block: 'start' }), 80);
 }
 
 function buildNav() {
@@ -846,7 +878,7 @@ function buildNav() {
       });
     }
     nav.innerHTML += `
-      <div class="comp-header" data-comp="c${comp.id}" onclick="toggleComp(${comp.id})">
+      <div class="comp-header ch${comp.id}" data-comp="c${comp.id}" onclick="toggleComp(${comp.id})">
         <span class="comp-arrow" id="ca${comp.id}">▶</span>
         <span class="comp-title">Competency ${comp.id} — ${comp.label}</span>
       </div>
@@ -856,6 +888,14 @@ function buildNav() {
 
 // ── SHOW TOPIC ──
 let activeTab = {};
+const studyReturnParams = new URLSearchParams(location.search);
+function shouldReturnToTimeline() {
+  return studyReturnParams.get('from') === 'timeline';
+}
+function returnToTimeline() {
+  const eventId = studyReturnParams.get('event');
+  location.href = eventId ? `FCLE_Timeline.html?event=${encodeURIComponent(eventId)}` : 'FCLE_Timeline.html';
+}
 function showTopic(id) {
   const t = T[id];
   if (!t) return;
@@ -904,6 +944,10 @@ function showTopic(id) {
 }
 
 function closeTopic() {
+  if (shouldReturnToTimeline()) {
+    returnToTimeline();
+    return;
+  }
   document.getElementById('tpopupOverlay').classList.remove('show');
   document.getElementById('tpopup').classList.remove('show');
 }

@@ -7,8 +7,8 @@
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Source+Sans+3:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
-:root{--bg:#f4f0e8;--surface:#ebe5d8;--surface2:#ded7c9;--border:#c7bda9;--text:#17140e;--text2:#474035;--text3:#7d7364;--blue:#1a50c0;--red:#b8202f;--green:#19764f;--amber:#a46a12;--purple:#6d4aa8;--shadow:0 18px 45px rgba(55,42,25,.12)}
-[data-theme="dark"]{--bg:#0e1119;--surface:#171d2a;--surface2:#20283a;--border:#2d3852;--text:#edf1f7;--text2:#a8b3c8;--text3:#6f7a94;--blue:#5d96f7;--red:#ef6670;--green:#40bd87;--amber:#ecb04d;--purple:#b79aff;--shadow:0 18px 50px rgba(0,0,0,.35)}
+:root{--bg:#f4f0e8;--surface:#ebe5d8;--surface2:#ded7c9;--border:#c7bda9;--text:#17140e;--text2:#474035;--text3:#7d7364;--blue:#1a50c0;--red:#b8202f;--green:#19764f;--amber:#a46a12;--purple:#6d4aa8;--shadow:0 18px 45px rgba(55,42,25,.12);--float-shadow:0 28px 70px rgba(40,30,18,.28),0 8px 18px rgba(40,30,18,.14)}
+[data-theme="dark"]{--bg:#0e1119;--surface:#171d2a;--surface2:#20283a;--border:#2d3852;--text:#edf1f7;--text2:#a8b3c8;--text3:#6f7a94;--blue:#5d96f7;--red:#ef6670;--green:#40bd87;--amber:#ecb04d;--purple:#b79aff;--shadow:0 18px 50px rgba(0,0,0,.35);--float-shadow:0 30px 80px rgba(0,0,0,.62),0 8px 22px rgba(0,0,0,.38)}
 body{font-family:'Source Sans 3',sans-serif;background:var(--bg);color:var(--text);min-height:100vh}
 a{text-decoration:none;color:inherit}
 button,input{font:inherit}
@@ -32,25 +32,47 @@ h1{font-family:'Playfair Display',serif;font-size:clamp(34px,5vw,56px);line-heig
 .chip{border:1px solid var(--border);background:var(--surface2);color:var(--text2);border-radius:999px;padding:7px 12px;font-size:12px;font-weight:800;cursor:pointer}
 .chip:hover{border-color:var(--blue);color:var(--blue)}
 .chip.on{background:var(--blue);border-color:var(--blue);color:#fff}
+.chip.cat-founding{border-color:rgba(25,118,79,.35);color:var(--green)}
+.chip.cat-constitution{border-color:rgba(26,80,192,.35);color:var(--blue)}
+.chip.cat-rights{border-color:rgba(184,32,47,.35);color:var(--red)}
+.chip.cat-law{border-color:rgba(164,106,18,.4);color:var(--amber)}
+.chip.cat-case{border-color:rgba(109,74,168,.4);color:var(--purple)}
+.chip.cat-treaty{border-color:var(--border);color:var(--text3)}
+.chip.cat-founding.on{background:var(--green);border-color:var(--green);color:#fff}
+.chip.cat-constitution.on,.chip.cat-all.on{background:var(--blue);border-color:var(--blue);color:#fff}
+.chip.cat-rights.on{background:var(--red);border-color:var(--red);color:#fff}
+.chip.cat-law.on{background:var(--amber);border-color:var(--amber);color:#fff}
+.chip.cat-case.on{background:var(--purple);border-color:var(--purple);color:#fff}
+.chip.cat-treaty.on{background:var(--text3);border-color:var(--text3);color:#fff}
 .search{margin-left:auto;min-width:220px;border:1px solid var(--border);background:var(--bg);color:var(--text);border-radius:9px;padding:8px 10px}
-.layout{display:grid;grid-template-columns:minmax(0,1fr) 360px;gap:16px;align-items:start}
+.layout{display:flex;flex-direction:column;gap:16px;align-items:stretch}
 .timeline{position:relative;display:flex;flex-direction:column;gap:10px;padding-left:26px}
 .timeline::before{content:"";position:absolute;left:8px;top:8px;bottom:8px;width:2px;background:var(--border)}
 .event{position:relative;display:grid;grid-template-columns:92px 1fr;gap:12px;padding:14px;cursor:pointer;transition:transform .15s,border-color .15s;color:var(--text);text-align:left}
 .event:hover{transform:translateY(-2px);border-color:var(--blue)}
+.event:focus-visible{outline:3px solid rgba(26,80,192,.25);outline-offset:2px}
 .event.active{border-color:var(--blue);box-shadow:0 0 0 2px rgba(26,80,192,.12),var(--shadow)}
 .event::before{content:"";position:absolute;left:-23px;top:22px;width:12px;height:12px;border-radius:50%;background:var(--surface);border:3px solid var(--blue)}
 .year{font-family:'Playfair Display',serif;font-size:24px;font-weight:900;line-height:1;color:var(--text)}
 .tag{display:inline-flex;width:max-content;border-radius:999px;padding:3px 8px;font-size:10px;font-weight:900;letter-spacing:.08em;text-transform:uppercase;margin-top:8px;background:var(--surface2);color:var(--text3)}
 .event-title{font-weight:900;font-size:17px;margin-bottom:4px}
 .event-copy{color:var(--text2);font-size:13.5px;line-height:1.5}
-.detail{position:sticky;top:72px;padding:18px}
+.event-study{display:inline-flex;align-items:center;width:max-content;margin-top:10px;border:1px solid var(--border);background:var(--surface2);color:var(--blue);border-radius:999px;padding:5px 10px;font-size:12px;font-weight:900}
+.event-study:hover{border-color:var(--blue);background:var(--bg)}
+.detail{position:sticky;top:66px;z-index:12;padding:18px;border-color:rgba(26,80,192,.26);background:linear-gradient(135deg,rgba(235,229,216,.96),rgba(222,215,201,.96));box-shadow:var(--float-shadow);backdrop-filter:blur(10px)}
+[data-theme="dark"] .detail{border-color:rgba(93,150,247,.34);background:linear-gradient(135deg,rgba(23,29,42,.96),rgba(32,40,58,.96))}
+.detail-body{display:grid;grid-template-columns:minmax(220px,.8fr) minmax(0,1.2fr);gap:14px;align-items:start}
 .detail-cat{font-size:10px;font-weight:900;letter-spacing:.1em;text-transform:uppercase;color:var(--blue);margin-bottom:8px}
 .detail h2{font-family:'Playfair Display',serif;font-size:30px;line-height:1;margin-bottom:10px}
 .detail-year{font-size:13px;color:var(--text3);font-weight:900;margin-bottom:12px}
 .detail p{color:var(--text2);line-height:1.6;font-size:14px;margin-bottom:12px}
 .detail-box{background:var(--surface2);border:1px solid var(--border);border-radius:10px;padding:12px;color:var(--text2);font-size:13.5px;line-height:1.5}
 .detail-box strong{display:block;color:var(--text);margin-bottom:4px}
+.detail-more{margin-top:10px;background:rgba(26,80,192,.08);border:1px solid rgba(26,80,192,.18);border-radius:10px;padding:12px;color:var(--text2);font-size:13.5px;line-height:1.5}
+.detail-more strong{display:block;color:var(--blue);margin-bottom:4px}
+.detail-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.study-link{display:inline-flex;align-items:center;justify-content:center;border:1px solid var(--blue);background:var(--blue);color:#fff;border-radius:999px;padding:8px 12px;font-size:13px;font-weight:900}
+.study-link:hover{opacity:.88}
 .empty{background:var(--surface);border:1px dashed var(--border);border-radius:12px;padding:38px;text-align:center;color:var(--text3);font-weight:700}
 .cat-founding::before{border-color:var(--green)}.cat-founding .tag,.detail[data-cat="founding"] .detail-cat{color:var(--green)}
 .cat-constitution::before{border-color:var(--blue)}.cat-constitution .tag,.detail[data-cat="constitution"] .detail-cat{color:var(--blue)}
@@ -58,8 +80,8 @@ h1{font-family:'Playfair Display',serif;font-size:clamp(34px,5vw,56px);line-heig
 .cat-law::before{border-color:var(--amber)}.cat-law .tag,.detail[data-cat="law"] .detail-cat{color:var(--amber)}
 .cat-case::before{border-color:var(--purple)}.cat-case .tag,.detail[data-cat="case"] .detail-cat{color:var(--purple)}
 .cat-treaty::before{border-color:var(--text3)}.cat-treaty .tag,.detail[data-cat="treaty"] .detail-cat{color:var(--text3)}
-@media(max-width:860px){.hero,.layout{grid-template-columns:1fr}.detail{position:static}.search{width:100%;margin-left:0}.event{grid-template-columns:78px 1fr}}
-@media(max-width:560px){.page{padding:18px 14px 42px}.topbar{padding:0 14px}.event{grid-template-columns:1fr}.year{font-size:22px}.timeline{padding-left:20px}.event::before{left:-19px}.hero-main{padding:22px}}
+@media(max-width:860px){.hero{grid-template-columns:1fr}.search{width:100%;margin-left:0}.event{grid-template-columns:78px 1fr}.detail{top:54px}.detail-body{grid-template-columns:1fr}.detail h2{font-size:24px}.detail p{margin-bottom:8px}}
+@media(max-width:560px){.page{padding:18px 14px 42px}.topbar{padding:0 14px}.event{grid-template-columns:1fr}.year{font-size:22px}.timeline{padding-left:20px}.event::before{left:-19px}.hero-main{padding:22px}.detail{padding:14px}.detail-box{padding:10px}.study-link{width:100%}}
 </style>
 </head>
 <body>
@@ -87,8 +109,8 @@ h1{font-family:'Playfair Display',serif;font-size:clamp(34px,5vw,56px);line-heig
   </section>
 
   <section class="layout">
-    <div class="timeline" id="timeline"></div>
     <aside class="detail" id="detail" data-cat="founding"></aside>
+    <div class="timeline" id="timeline"></div>
   </section>
 </main>
 
@@ -97,22 +119,52 @@ const EVENTS = [
   {year:1215, cat:'founding', title:'Magna Carta', why:'Limited royal power and helped shape rule of law, due process, trial by jury, and property protections.', hook:'Earliest major rule-of-law influence on American constitutional thinking.'},
   {year:1620, cat:'founding', title:'Mayflower Compact', why:'Created self-government by consent among the Plymouth settlers.', hook:'Early American example of social contract and consent of the governed.'},
   {year:1689, cat:'rights', title:'English Bill of Rights', why:'Limited monarchy and protected rights such as petition, arms, jury trial, and freedom from cruel punishment.', hook:'Direct influence on the U.S. Bill of Rights.'},
+  {year:1765, cat:'law', title:'Stamp Act', why:'Required colonists to pay a tax on printed materials and helped spark organized resistance to British taxation.', hook:'Commonly tied to the principle of no taxation without representation.', more:'Remember this as an early conflict over consent, representation, and legislative authority.'},
+  {year:1770, cat:'founding', title:'Boston Massacre', why:'British soldiers killed five colonists during a confrontation in Boston.', hook:'Used by colonial leaders to build opposition to British military presence and royal authority.', more:'John Adams defended the soldiers, showing the rule-of-law idea that even unpopular defendants deserve a fair trial.'},
+  {year:1773, cat:'founding', title:'Boston Tea Party', why:'Colonists protested the Tea Act by dumping tea into Boston Harbor.', hook:'Led Britain to pass the Coercive or Intolerable Acts, escalating the movement toward independence.'},
+  {year:1774, cat:'founding', title:'First Continental Congress', why:'Colonial delegates met to coordinate a response to British policies after the Intolerable Acts.', hook:'Important step toward intercolonial cooperation before independence.'},
+  {year:1775, cat:'founding', title:'Lexington and Concord', why:'The first armed battles of the American Revolution began in Massachusetts.', hook:'Marked the shift from political protest to open war with Britain.'},
   {year:1776, cat:'founding', title:'Common Sense', why:'Thomas Paine argued plainly and forcefully for independence from Britain.', hook:'Helped move public opinion toward independence.'},
   {year:1776, cat:'rights', title:'Virginia Declaration of Rights', why:'George Mason declared natural rights and limits on government power.', hook:'Influenced the Declaration of Independence and the Bill of Rights.'},
   {year:1776, cat:'founding', title:'Declaration of Independence', why:'Announced independence and grounded government in natural rights and consent of the governed.', hook:'Jefferson changed Locke\'s property language to pursuit of happiness.'},
+  {year:1780, cat:'constitution', title:'Massachusetts Constitution', why:'John Adams helped draft a written state constitution with separation of powers and a declaration of rights.', hook:'Important model for the U.S. Constitution and Bill of Rights.'},
   {year:1781, cat:'constitution', title:'Articles of Confederation', why:'The first U.S. governing document created a weak national government.', hook:'No federal taxing power, no executive, no national judiciary, and no commerce regulation.'},
   {year:1783, cat:'treaty', title:'Treaty of Paris', why:'Ended the American Revolution and recognized U.S. independence.', hook:'Set U.S. territory from the Atlantic to the Mississippi River.'},
+  {year:1786, cat:'constitution', title:'Shays\' Rebellion', why:'An armed uprising by indebted Massachusetts farmers exposed weaknesses under the Articles of Confederation.', hook:'Helped convince many leaders that the national government needed stronger powers.'},
+  {year:1787, cat:'constitution', title:'Constitutional Convention', why:'Delegates met in Philadelphia to revise the Articles but instead drafted a new Constitution.', hook:'Produced the framework of separation of powers, checks and balances, federalism, and republican government.'},
+  {year:1787, cat:'constitution', title:'Virginia Plan', why:'Proposed a stronger national government with representation based largely on state population.', hook:'Favored larger states and shaped the House of Representatives.'},
+  {year:1787, cat:'constitution', title:'New Jersey Plan', why:'Proposed keeping equal state representation in Congress while modestly strengthening the national government.', hook:'Favored smaller states and shaped the Senate.'},
+  {year:1787, cat:'constitution', title:'Great Compromise', why:'Created a bicameral Congress with population-based representation in the House and equal state representation in the Senate.', hook:'Resolved the large-state versus small-state conflict at the Constitutional Convention.'},
+  {year:1787, cat:'constitution', title:'Three-Fifths Compromise', why:'Counted three-fifths of enslaved people for representation and taxation.', hook:'A major slavery compromise that increased Southern political power before the Civil War.'},
   {year:1787, cat:'law', title:'Northwest Ordinance', why:'Organized the Northwest Territory and created a path to statehood.', hook:'Prohibited slavery in the Northwest Territory.'},
   {year:1787, cat:'constitution', title:'U.S. Constitution drafted', why:'Replaced the Articles with a stronger federal system based on separation of powers and checks and balances.', hook:'Signed September 17, 1787; took effect March 4, 1789.'},
   {year:1787, cat:'constitution', title:'Federalist Papers begin', why:'Hamilton, Madison, and Jay argued for ratification under the name Publius.', hook:'Know No. 10 factions, No. 51 checks and balances, No. 78 judiciary.'},
+  {year:1787, cat:'constitution', title:'Anti-Federalist Papers begin', why:'Anti-Federalists argued the proposed Constitution gave the national government too much power.', hook:'Their demand for explicit rights helped lead to the Bill of Rights.'},
+  {year:1788, cat:'constitution', title:'Constitution ratified', why:'New Hampshire became the ninth state to ratify, meeting Article VII\'s requirement for the Constitution to take effect.', hook:'Ratification depended partly on the promise to add a Bill of Rights.'},
+  {year:1789, cat:'constitution', title:'Constitution takes effect', why:'The new federal government began operating under the U.S. Constitution.', hook:'The Constitution replaced the Articles of Confederation.'},
   {year:1791, cat:'rights', title:'Bill of Rights ratified', why:'The first ten amendments protected civil liberties and answered Anti-Federalist concerns.', hook:'Originally limited the federal government; most rights later applied to states.'},
+  {year:1791, cat:'rights', title:'1st Amendment', why:'Protected religion, speech, press, assembly, and petition.', hook:'Core civil-liberties amendment and one of the most frequently tested rights areas.', more:'Remember the five freedoms: religion, speech, press, assembly, petition.'},
+  {year:1791, cat:'rights', title:'2nd Amendment', why:'Protected the right to keep and bear arms.', hook:'Modern cases such as Heller and McDonald interpret it as an individual right applied to the states.'},
+  {year:1791, cat:'rights', title:'3rd Amendment', why:'Limited quartering soldiers in private homes.', hook:'Reflects colonial objections to British military practices and protects privacy in the home.'},
+  {year:1791, cat:'rights', title:'4th Amendment', why:'Protected against unreasonable searches and seizures and required warrants based on probable cause.', hook:'Connected to cases like Mapp v. Ohio and New Jersey v. T.L.O.'},
+  {year:1791, cat:'rights', title:'5th Amendment', why:'Protected grand jury indictment, double jeopardy, due process, just compensation, and the right against self-incrimination.', hook:'Miranda warnings grow out of self-incrimination and counsel protections.'},
+  {year:1791, cat:'rights', title:'6th Amendment', why:'Protected criminal trial rights including speedy public trial, impartial jury, notice of charges, confrontation, compulsory process, and counsel.', hook:'Gideon v. Wainwright incorporated the right to counsel against the states.'},
+  {year:1791, cat:'rights', title:'7th Amendment', why:'Protected jury trials in federal civil cases.', hook:'One of the few Bill of Rights provisions not fully incorporated against the states.'},
+  {year:1791, cat:'rights', title:'8th Amendment', why:'Prohibited excessive bail, excessive fines, and cruel and unusual punishment.', hook:'Often tested as a limit on government punishment.'},
+  {year:1791, cat:'rights', title:'9th Amendment', why:'Clarified that people retain rights not specifically listed in the Constitution.', hook:'Important reminder that listed rights are not the only rights people possess.'},
+  {year:1791, cat:'rights', title:'10th Amendment', why:'Reserved powers not delegated to the federal government to the states or the people.', hook:'A key amendment for federalism and reserved powers.'},
+  {year:1795, cat:'constitution', title:'11th Amendment', why:'Limited federal court jurisdiction over lawsuits against states.', hook:'Early amendment reinforcing state sovereign immunity.'},
   {year:1798, cat:'law', title:'Alien and Sedition Acts', why:'Expanded deportation authority and criminalized criticism of government.', hook:'Important First Amendment tension under President John Adams.'},
   {year:1803, cat:'case', title:'Marbury v. Madison', why:'Chief Justice John Marshall established judicial review.', hook:'Courts can declare laws or actions unconstitutional.'},
   {year:1803, cat:'treaty', title:'Louisiana Purchase', why:'The U.S. purchased a vast territory from France for $15 million.', hook:'Roughly doubled the size of the United States.'},
+  {year:1804, cat:'constitution', title:'12th Amendment', why:'Changed Electoral College voting so electors cast separate votes for President and Vice President.', hook:'Response to the election problems of 1800.'},
   {year:1819, cat:'case', title:'McCulloch v. Maryland', why:'Upheld implied powers and blocked states from taxing federal institutions.', hook:'Necessary and Proper Clause plus federal supremacy.'},
   {year:1820, cat:'law', title:'Missouri Compromise', why:'Balanced Missouri as slave state and Maine as free state.', hook:'Restricted slavery north of 36 degrees 30 minutes until later undone.'},
   {year:1824, cat:'case', title:'Gibbons v. Ogden', why:'Confirmed broad federal power over interstate commerce.', hook:'Commerce Clause beats conflicting state monopoly.'},
+  {year:1833, cat:'case', title:'Barron v. Baltimore', why:'Held that the Bill of Rights originally limited only the federal government, not the states.', hook:'Selective incorporation later changed this through the 14th Amendment.'},
+  {year:1848, cat:'treaty', title:'Treaty of Guadalupe Hidalgo', why:'Ended the Mexican-American War and transferred California and much of the Southwest to the United States.', hook:'The new territory intensified the slavery debate.'},
   {year:1850, cat:'law', title:'Compromise of 1850', why:'Admitted California as free and strengthened fugitive slave enforcement.', hook:'Included the Fugitive Slave Act and heightened sectional conflict.'},
+  {year:1850, cat:'law', title:'Fugitive Slave Act', why:'Required citizens, including in free states, to assist in capturing and returning escaped enslaved people.', hook:'Outraged Northerners and energized abolitionism.'},
   {year:1854, cat:'law', title:'Kansas-Nebraska Act', why:'Used popular sovereignty and repealed the Missouri Compromise line.', hook:'Led to Bleeding Kansas and formation of the Republican Party.'},
   {year:1857, cat:'case', title:'Dred Scott v. Sandford', why:'Denied Black citizenship and treated enslaved people as property.', hook:'Overturned by the 13th, 14th, and 15th Amendments.'},
   {year:1862, cat:'law', title:'Homestead Act', why:'Granted land to settlers willing to live on and improve it.', hook:'Accelerated westward expansion after Southern states left Congress.'},
@@ -124,20 +176,33 @@ const EVENTS = [
   {year:1887, cat:'law', title:'Interstate Commerce Act', why:'Regulated railroads and created the Interstate Commerce Commission.', hook:'First major federal regulatory agency.'},
   {year:1896, cat:'case', title:'Plessy v. Ferguson', why:'Approved separate but equal segregation.', hook:'Overturned by Brown v. Board of Education.'},
   {year:1898, cat:'treaty', title:'Treaty of Paris', why:'Ended the Spanish-American War and transferred Puerto Rico, Guam, and the Philippines.', hook:'Marked U.S. emergence as an overseas power.'},
+  {year:1913, cat:'rights', title:'16th Amendment', why:'Gave Congress power to levy a federal income tax.', hook:'Expanded federal taxing authority.'},
+  {year:1913, cat:'rights', title:'17th Amendment', why:'Required direct election of U.S. senators by voters.', hook:'Made the Senate more directly democratic.'},
   {year:1919, cat:'case', title:'Schenck v. United States', why:'Created the clear and present danger test for speech.', hook:'Later replaced by the Brandenburg standard.'},
   {year:1919, cat:'treaty', title:'Treaty of Versailles', why:'Ended World War I and proposed the League of Nations.', hook:'The U.S. Senate never ratified it.'},
+  {year:1919, cat:'rights', title:'18th Amendment', why:'Established Prohibition by banning the manufacture, sale, and transportation of intoxicating liquors.', hook:'Later repealed by the 21st Amendment.'},
   {year:1920, cat:'rights', title:'19th Amendment', why:'Protected women\'s right to vote.', hook:'Major voting-rights expansion.'},
+  {year:1925, cat:'case', title:'Gitlow v. New York', why:'Helped begin incorporation of the First Amendment against the states through the 14th Amendment.', hook:'Important selective incorporation case for free speech.'},
+  {year:1931, cat:'case', title:'Near v. Minnesota', why:'Applied strong protection against prior restraint by state governments.', hook:'Government censorship before publication faces a very high constitutional barrier.'},
+  {year:1933, cat:'rights', title:'20th Amendment', why:'Shortened the lame-duck period by moving presidential and congressional start dates.', hook:'President begins January 20; Congress begins January 3.'},
+  {year:1933, cat:'rights', title:'21st Amendment', why:'Repealed Prohibition by overturning the 18th Amendment.', hook:'Only amendment that repealed another amendment.'},
   {year:1935, cat:'law', title:'Social Security Act', why:'Created retirement insurance, unemployment insurance, and public assistance programs.', hook:'New Deal expansion of federal social welfare.'},
+  {year:1937, cat:'case', title:'Palko v. Connecticut', why:'Helped establish the selective incorporation doctrine.', hook:'Bill of Rights protections were applied to states one right at a time.'},
+  {year:1942, cat:'case', title:'Wickard v. Filburn', why:'Expanded Commerce Clause power to activity that, in the aggregate, affects interstate commerce.', hook:'Extremely broad interpretation of federal commerce power.'},
+  {year:1943, cat:'case', title:'West Virginia v. Barnette', why:'Held that public schools cannot force students to salute the flag or recite the pledge.', hook:'Protects students from compelled speech under the First Amendment.'},
   {year:1944, cat:'case', title:'Korematsu v. United States', why:'Upheld Japanese American internment during World War II.', hook:'Widely condemned; formally repudiated in Trump v. Hawaii.'},
   {year:1945, cat:'treaty', title:'United Nations Charter', why:'Created the United Nations for international peace and security.', hook:'U.S. joined the UN unlike the League of Nations.'},
   {year:1947, cat:'law', title:'National Security Act', why:'Created the CIA, National Security Council, and Department of Defense structure.', hook:'Cold War-era reorganization of national security.'},
   {year:1949, cat:'treaty', title:'NATO', why:'Created a collective defense alliance against Cold War threats.', hook:'Article 5 treats an attack on one as an attack on all.'},
+  {year:1951, cat:'rights', title:'22nd Amendment', why:'Limited presidents to two elected terms.', hook:'Adopted after Franklin Roosevelt served more than two terms.'},
   {year:1954, cat:'case', title:'Brown v. Board of Education', why:'Held that segregated public schools are inherently unequal.', hook:'Overturned Plessy in education and energized the Civil Rights Movement.'},
+  {year:1961, cat:'rights', title:'23rd Amendment', why:'Gave Washington, D.C. electoral votes in presidential elections.', hook:'D.C. receives 3 Electoral College votes.'},
   {year:1961, cat:'case', title:'Mapp v. Ohio', why:'Applied the exclusionary rule to the states.', hook:'Illegally obtained evidence cannot be used in state criminal trials.'},
   {year:1962, cat:'case', title:'Engel v. Vitale', why:'Struck down school-sponsored prayer.', hook:'Establishment Clause limits government religious endorsement.'},
   {year:1962, cat:'case', title:'Baker v. Carr', why:'Allowed federal courts to hear redistricting equal-protection claims.', hook:'Opened path to one person, one vote cases.'},
   {year:1963, cat:'case', title:'Gideon v. Wainwright', why:'Required states to provide counsel for indigent criminal defendants.', hook:'Incorporated the Sixth Amendment right to counsel.'},
   {year:1964, cat:'law', title:'Civil Rights Act', why:'Banned discrimination in public accommodations and employment.', hook:'Upheld through Commerce Clause logic in Heart of Atlanta Motel.'},
+  {year:1964, cat:'case', title:'Heart of Atlanta Motel v. United States', why:'Upheld the Civil Rights Act under Congress\'s Commerce Clause power.', hook:'Public accommodations serving interstate travelers affect interstate commerce.'},
   {year:1964, cat:'rights', title:'24th Amendment', why:'Abolished poll taxes in federal elections.', hook:'Voting-rights expansion before the Voting Rights Act.'},
   {year:1964, cat:'law', title:'Gulf of Tonkin Resolution', why:'Authorized broad military action in Vietnam.', hook:'Led to War Powers Resolution concerns.'},
   {year:1965, cat:'law', title:'Voting Rights Act', why:'Banned discriminatory voting practices and required federal preclearance in covered areas.', hook:'Passed after Bloody Sunday in Selma.'},
@@ -146,7 +211,9 @@ const EVENTS = [
   {year:1966, cat:'case', title:'Miranda v. Arizona', why:'Required warnings about silence and counsel during custodial interrogation.', hook:'Based on Fifth and Sixth Amendment protections.'},
   {year:1967, cat:'case', title:'Loving v. Virginia', why:'Struck down bans on interracial marriage.', hook:'Equal Protection and Due Process protect marriage rights.'},
   {year:1967, cat:'constitution', title:'25th Amendment', why:'Set presidential succession and disability procedures.', hook:'Vice President becomes President if the President dies or is removed.'},
+  {year:1969, cat:'case', title:'Brandenburg v. Ohio', why:'Created the modern incitement test for speech advocating illegal action.', hook:'Speech can be punished only when directed to and likely to produce imminent lawless action.'},
   {year:1969, cat:'case', title:'Tinker v. Des Moines', why:'Protected student symbolic speech unless it causes substantial disruption.', hook:'Students do not shed rights at the schoolhouse gate.'},
+  {year:1971, cat:'case', title:'Lemon v. Kurtzman', why:'Created the Lemon test for Establishment Clause challenges.', hook:'Important religion-clause case, though later doctrine has moved away from strict use of the test.'},
   {year:1971, cat:'case', title:'New York Times v. United States', why:'Rejected prior restraint against publishing the Pentagon Papers.', hook:'Very high bar for censoring the press.'},
   {year:1971, cat:'rights', title:'26th Amendment', why:'Lowered the voting age to 18.', hook:'Passed during Vietnam-era debate over draft and voting.'},
   {year:1972, cat:'case', title:'Wisconsin v. Yoder', why:'Protected Amish parents from compulsory schooling beyond eighth grade.', hook:'Free Exercise can limit state education requirements.'},
@@ -154,7 +221,11 @@ const EVENTS = [
   {year:1973, cat:'law', title:'War Powers Resolution', why:'Required presidential notice to Congress and limited unauthorized deployments.', hook:'Response to Vietnam and Gulf of Tonkin-era power concerns.'},
   {year:1974, cat:'case', title:'United States v. Nixon', why:'Limited executive privilege and required Nixon to turn over tapes.', hook:'Rule of law applies to the President.'},
   {year:1978, cat:'case', title:'Regents of UC v. Bakke', why:'Rejected racial quotas but allowed race as one admissions factor at the time.', hook:'Affirmative-action framework later changed by SFFA v. Harvard.'},
+  {year:1985, cat:'case', title:'New Jersey v. T.L.O.', why:'Held that school officials need reasonable suspicion, not a full warrant, to search students at school.', hook:'Important Fourth Amendment school-search case.'},
+  {year:1986, cat:'case', title:'Bethel v. Fraser', why:'Allowed schools to discipline lewd or vulgar student speech at school events.', hook:'Shows that student speech protection is more limited in school settings.'},
+  {year:1988, cat:'case', title:'Hazelwood v. Kuhlmeier', why:'Allowed schools to regulate school-sponsored student speech for legitimate educational reasons.', hook:'Distinguish Hazelwood school-sponsored speech from Tinker personal expression.'},
   {year:1989, cat:'case', title:'Texas v. Johnson', why:'Held that flag burning is protected symbolic speech.', hook:'Offensive political expression can still be protected.'},
+  {year:1992, cat:'rights', title:'27th Amendment', why:'Delayed congressional pay raises until after the next House election.', hook:'Most recent ratified amendment.'},
   {year:1993, cat:'case', title:'Shaw v. Reno', why:'Limited racial gerrymandering when race predominates in district design.', hook:'Strict scrutiny applies.'},
   {year:1995, cat:'case', title:'United States v. Lopez', why:'Limited Congress under the Commerce Clause for the first time in decades.', hook:'Guns in school zones were not commerce.'},
   {year:2000, cat:'case', title:'Bush v. Gore', why:'Stopped the Florida recount in the 2000 presidential election.', hook:'Equal Protection issue with inconsistent recount standards.'},
@@ -179,6 +250,137 @@ const CAT_LABELS = {
   treaty:'Treaties'
 };
 
+const TOPIC_BY_EVENT_ID = {
+  '1215-magna-carta':'magna-carta',
+  '1620-mayflower-compact':'mayflower-compact',
+  '1689-english-bill-of-rights':'english-bor',
+  '1765-stamp-act':'rule-of-law',
+  '1770-boston-massacre':'rule-of-law',
+  '1773-boston-tea-party':'popular-sovereignty',
+  '1774-first-continental-congress':'popular-sovereignty',
+  '1775-lexington-and-concord':'declaration',
+  '1776-common-sense':'common-sense',
+  '1776-virginia-declaration-of-rights':'virginia-declaration',
+  '1776-declaration-of-independence':'declaration',
+  '1780-massachusetts-constitution':'mass-constitution',
+  '1781-articles-of-confederation':'articles-confederation',
+  '1783-treaty-of-paris':'treaty-paris-1783',
+  '1786-shays-rebellion':'articles-confederation',
+  '1787-constitutional-convention':'us-constitution-doc',
+  '1787-virginia-plan':'us-constitution-doc',
+  '1787-new-jersey-plan':'us-constitution-doc',
+  '1787-great-compromise':'us-constitution-doc',
+  '1787-three-fifths-compromise':'us-constitution-doc',
+  '1787-northwest-ordinance':'northwest-ordinances',
+  '1787-u-s-constitution-drafted':'us-constitution-doc',
+  '1787-federalist-papers-begin':'federalist-papers',
+  '1787-anti-federalist-papers-begin':'antifed-papers',
+  '1788-constitution-ratified':'article-vii',
+  '1789-constitution-takes-effect':'us-constitution-doc',
+  '1791-bill-of-rights-ratified':'bor-doc',
+  '1791-1st-amendment':'first-amend-clauses',
+  '1791-2nd-amendment':'bill-of-rights-amend',
+  '1791-3rd-amendment':'bill-of-rights-amend',
+  '1791-4th-amendment':'bill-of-rights-amend',
+  '1791-5th-amendment':'bill-of-rights-amend',
+  '1791-6th-amendment':'bill-of-rights-amend',
+  '1791-7th-amendment':'bill-of-rights-amend',
+  '1791-8th-amendment':'bill-of-rights-amend',
+  '1791-9th-amendment':'bill-of-rights-amend',
+  '1791-10th-amendment':'bill-of-rights-amend',
+  '1795-11th-amendment':'later-amendments',
+  '1798-alien-and-sedition-acts':'alien-sedition',
+  '1803-marbury-v-madison':'marbury-madison',
+  '1803-louisiana-purchase':'louisiana-purchase',
+  '1804-12th-amendment':'later-amendments',
+  '1819-mcculloch-v-maryland':'mcculloch-maryland',
+  '1820-missouri-compromise':'missouri-compromise',
+  '1824-gibbons-v-ogden':'gibbons-ogden',
+  '1833-barron-v-baltimore':'selective-incorporation',
+  '1848-treaty-of-guadalupe-hidalgo':'treaty-guadalupe',
+  '1850-compromise-of-1850':'compromise-1850',
+  '1850-fugitive-slave-act':'fugitive-slave',
+  '1854-kansas-nebraska-act':'kansas-nebraska',
+  '1857-dred-scott-v-sandford':'dred-scott',
+  '1862-homestead-act':'homestead-act',
+  '1865-13th-amendment':'later-amendments',
+  '1867-alaska-purchase':'alaska-treaty',
+  '1868-14th-amendment':'later-amendments',
+  '1870-15th-amendment':'later-amendments',
+  '1883-pendleton-civil-service-act':'pendleton-act',
+  '1887-interstate-commerce-act':'interstate-commerce',
+  '1896-plessy-v-ferguson':'plessy-ferguson',
+  '1898-treaty-of-paris':'treaty-paris-1898',
+  '1913-16th-amendment':'later-amendments',
+  '1913-17th-amendment':'later-amendments',
+  '1919-schenck-v-united-states':'schenck-us',
+  '1919-treaty-of-versailles':'treaty-versailles',
+  '1919-18th-amendment':'later-amendments',
+  '1920-19th-amendment':'later-amendments',
+  '1925-gitlow-v-new-york':'selective-incorporation',
+  '1931-near-v-minnesota':'first-amend-clauses',
+  '1933-20th-amendment':'later-amendments',
+  '1933-21st-amendment':'later-amendments',
+  '1935-social-security-act':'social-security',
+  '1937-palko-v-connecticut':'selective-incorporation',
+  '1942-wickard-v-filburn':'commerce-clause',
+  '1943-west-virginia-v-barnette':'first-amend-clauses',
+  '1944-korematsu-v-united-states':'korematsu',
+  '1945-united-nations-charter':'un-charter',
+  '1947-national-security-act':'national-security-act',
+  '1949-nato':'nato',
+  '1951-22nd-amendment':'later-amendments',
+  '1954-brown-v-board-of-education':'brown-board',
+  '1961-23rd-amendment':'later-amendments',
+  '1961-mapp-v-ohio':'mapp-ohio',
+  '1962-engel-v-vitale':'engel-vitale',
+  '1962-baker-v-carr':'baker-carr',
+  '1963-gideon-v-wainwright':'gideon-wainwright',
+  '1964-civil-rights-act':'civil-rights-act',
+  '1964-heart-of-atlanta-motel-v-united-states':'civil-rights-act',
+  '1964-24th-amendment':'later-amendments',
+  '1964-gulf-of-tonkin-resolution':'gulf-tonkin',
+  '1965-voting-rights-act':'voting-rights-act',
+  '1965-medicare-and-medicaid':'medicare-medicaid',
+  '1965-griswold-v-connecticut':'due-process-clause',
+  '1966-miranda-v-arizona':'miranda-arizona',
+  '1967-loving-v-virginia':'equal-protection-clause',
+  '1967-25th-amendment':'later-amendments',
+  '1969-brandenburg-v-ohio':'first-amend-clauses',
+  '1969-tinker-v-des-moines':'tinker-desmoines',
+  '1971-lemon-v-kurtzman':'first-amend-clauses',
+  '1971-new-york-times-v-united-states':'nyt-us',
+  '1971-26th-amendment':'later-amendments',
+  '1972-wisconsin-v-yoder':'wisconsin-yoder',
+  '1973-roe-v-wade':'roe-wade',
+  '1973-war-powers-resolution':'war-powers',
+  '1974-united-states-v-nixon':'us-nixon',
+  '1978-regents-of-uc-v-bakke':'bakke',
+  '1985-new-jersey-v-t-l-o-':'bill-of-rights-amend',
+  '1986-bethel-v-fraser':'first-amend-clauses',
+  '1988-hazelwood-v-kuhlmeier':'hazelwood',
+  '1989-texas-v-johnson':'texas-johnson',
+  '1992-27th-amendment':'later-amendments',
+  '1993-shaw-v-reno':'shaw-reno',
+  '1995-united-states-v-lopez':'us-lopez',
+  '2000-bush-v-gore':'bush-gore',
+  '2001-usa-patriot-act':'patriot-act',
+  '2008-district-of-columbia-v-heller':'dc-heller',
+  '2010-mcdonald-v-chicago':'mcdonald-chicago',
+  '2010-citizens-united-v-fec':'citizens-united',
+  '2013-shelby-county-v-holder':'voting-rights-act',
+  '2015-obergefell-v-hodges':'equal-protection-clause',
+  '2022-dobbs-v-jackson':'due-process-clause',
+  '2022-respect-for-marriage-act':'respect-marriage',
+  '2023-sffa-v-harvard':'equal-protection-clause'
+};
+
+function studyHref(event) {
+  const topic = TOPIC_BY_EVENT_ID[event.id];
+  const qs = `from=timeline&event=${encodeURIComponent(event.id)}`;
+  return topic ? `FCLE_Study_Tool.html?${qs}#${topic}` : `FCLE_Study_Tool.html?${qs}`;
+}
+
 let activeCat = 'all';
 let activeId = 0;
 
@@ -187,7 +389,7 @@ function buildFilters() {
   row.innerHTML = '';
   Object.keys(CAT_LABELS).forEach(cat => {
     const btn = document.createElement('button');
-    btn.className = 'chip' + (cat === activeCat ? ' on' : '');
+    btn.className = `chip cat-${cat}` + (cat === activeCat ? ' on' : '');
     btn.textContent = CAT_LABELS[cat];
     btn.onclick = () => setCat(cat);
     row.appendChild(btn);
@@ -229,10 +431,18 @@ function renderTimeline() {
   wrap.innerHTML = '';
   list.forEach((event, index) => {
     event.id = event.id || `${event.year}-${event.title.replace(/[^a-z0-9]+/gi,'-').toLowerCase()}`;
-    const item = document.createElement('button');
-    item.type = 'button';
+    const item = document.createElement('article');
     item.className = `event cat-${event.cat}` + (event.id === activeId ? ' active' : '');
+    item.tabIndex = 0;
+    item.setAttribute('role', 'button');
+    item.setAttribute('aria-label', `Show ${event.title} details`);
     item.onclick = () => setActive(event.id);
+    item.onkeydown = e => {
+      if (e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault();
+        setActive(event.id);
+      }
+    };
     item.innerHTML = `
       <div>
         <div class="year">${event.year}</div>
@@ -241,7 +451,9 @@ function renderTimeline() {
       <div>
         <div class="event-title">${event.title}</div>
         <div class="event-copy">${event.why}</div>
+        <a class="event-study" href="${studyHref(event)}">Open study topic</a>
       </div>`;
+    item.querySelector('.event-study').addEventListener('click', e => e.stopPropagation());
     wrap.appendChild(item);
     if (index === 0 && !activeId) activeId = event.id;
   });
@@ -262,11 +474,19 @@ function setActive(id, rerender = true) {
   const detail = document.getElementById('detail');
   detail.dataset.cat = event.cat;
   detail.innerHTML = `
-    <div class="detail-cat">${CAT_LABELS[event.cat]}</div>
-    <h2>${event.title}</h2>
-    <div class="detail-year">${event.year}</div>
-    <p>${event.why}</p>
-    <div class="detail-box"><strong>FCLE connection</strong>${event.hook}</div>`;
+    <div class="detail-body">
+      <div>
+        <div class="detail-cat">${CAT_LABELS[event.cat]}</div>
+        <h2>${event.title}</h2>
+        <div class="detail-year">${event.year}</div>
+        <div class="detail-actions"><a class="study-link" href="${studyHref(event)}">Open corresponding Study Tool topic</a></div>
+      </div>
+      <div>
+        <p>${event.why}</p>
+        <div class="detail-box"><strong>FCLE connection</strong>${event.hook}</div>
+        ${event.more ? `<div class="detail-more"><strong>Remember</strong>${event.more}</div>` : ''}
+      </div>
+    </div>`;
 }
 
 const thBtn = document.getElementById('themeBtn');
@@ -279,6 +499,8 @@ function toggleTheme() { applyTheme(document.documentElement.getAttribute('data-
 
 EVENTS.sort((a,b) => a.year - b.year || a.title.localeCompare(b.title));
 EVENTS.forEach(event => { event.id = `${event.year}-${event.title.replace(/[^a-z0-9]+/gi,'-').toLowerCase()}`; });
+const requestedEventId = new URLSearchParams(location.search).get('event');
+if (requestedEventId && EVENTS.some(event => event.id === requestedEventId)) activeId = requestedEventId;
 applyTheme(localStorage.getItem('fcleTheme') === 'dark');
 buildFilters();
 renderTimeline();
