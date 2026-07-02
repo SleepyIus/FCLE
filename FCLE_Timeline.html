@@ -27,6 +27,8 @@ h1{font-family:'Playfair Display',serif;font-size:clamp(34px,5vw,56px);line-heig
 .stat{padding:18px;display:grid;align-content:center}
 .stat strong{font-size:44px;line-height:1;font-family:'Playfair Display',serif}
 .stat span{font-size:11px;color:var(--text3);font-weight:900;letter-spacing:.08em;text-transform:uppercase;margin-top:7px}
+.viewed-stat{margin-top:12px;border-top:1px solid var(--border);padding-top:10px;color:var(--text2);font-size:13px;font-weight:800}
+.viewed-stat b{color:var(--blue)}
 .controls{padding:14px;margin-bottom:16px}
 .filter-row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
 .chip{border:1px solid var(--border);background:var(--surface2);color:var(--text2);border-radius:999px;padding:7px 12px;font-size:12px;font-weight:800;cursor:pointer}
@@ -38,13 +40,18 @@ h1{font-family:'Playfair Display',serif;font-size:clamp(34px,5vw,56px);line-heig
 .chip.cat-law{border-color:rgba(164,106,18,.4);color:var(--amber)}
 .chip.cat-case{border-color:rgba(109,74,168,.4);color:var(--purple)}
 .chip.cat-treaty{border-color:var(--border);color:var(--text3)}
+.chip.cat-amendment{border-color:rgba(184,32,47,.4);color:var(--red)}
 .chip.cat-founding.on{background:var(--green);border-color:var(--green);color:#fff}
 .chip.cat-constitution.on,.chip.cat-all.on{background:var(--blue);border-color:var(--blue);color:#fff}
 .chip.cat-rights.on{background:var(--red);border-color:var(--red);color:#fff}
 .chip.cat-law.on{background:var(--amber);border-color:var(--amber);color:#fff}
 .chip.cat-case.on{background:var(--purple);border-color:var(--purple);color:#fff}
 .chip.cat-treaty.on{background:var(--text3);border-color:var(--text3);color:#fff}
+.chip.cat-amendment.on{background:var(--red);border-color:var(--red);color:#fff}
 .search{margin-left:auto;min-width:220px;border:1px solid var(--border);background:var(--bg);color:var(--text);border-radius:9px;padding:8px 10px}
+.coverage-note{margin-top:12px;border-top:1px solid var(--border);padding-top:12px;color:var(--text2);font-size:13px;line-height:1.45;display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center}
+.coverage-note strong{color:var(--text)}
+.coverage-note span{display:inline-flex;border:1px solid var(--border);background:var(--surface2);border-radius:999px;padding:4px 9px;font-size:12px;font-weight:900;color:var(--text2)}
 .layout{display:flex;flex-direction:column;gap:16px;align-items:stretch}
 .timeline{position:relative;display:flex;flex-direction:column;gap:10px;padding-left:26px}
 .timeline::before{content:"";position:absolute;left:8px;top:8px;bottom:8px;width:2px;background:var(--border)}
@@ -52,9 +59,14 @@ h1{font-family:'Playfair Display',serif;font-size:clamp(34px,5vw,56px);line-heig
 .event:hover{transform:translateY(-2px);border-color:var(--blue)}
 .event:focus-visible{outline:3px solid rgba(26,80,192,.25);outline-offset:2px}
 .event.active{border-color:var(--blue);box-shadow:0 0 0 2px rgba(26,80,192,.12),var(--shadow)}
+.event.visited:not(.active){border-color:rgba(26,80,192,.22)}
 .event::before{content:"";position:absolute;left:-23px;top:22px;width:12px;height:12px;border-radius:50%;background:var(--surface);border:3px solid var(--blue)}
+.event.visited::before{background:var(--blue)}
 .year{font-family:'Playfair Display',serif;font-size:24px;font-weight:900;line-height:1;color:var(--text)}
+.tag-row{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-top:8px}
 .tag{display:inline-flex;width:max-content;border-radius:999px;padding:3px 8px;font-size:10px;font-weight:900;letter-spacing:.08em;text-transform:uppercase;margin-top:8px;background:var(--surface2);color:var(--text3)}
+.tag-row .tag{margin-top:0}
+.event-viewed{display:inline-flex;width:max-content;border-radius:999px;padding:3px 8px;font-size:10px;font-weight:900;letter-spacing:.08em;text-transform:uppercase;background:rgba(26,80,192,.12);color:var(--blue)}
 .event-title{font-weight:900;font-size:17px;margin-bottom:4px}
 .event-copy{color:var(--text2);font-size:13.5px;line-height:1.5}
 .event-study{display:inline-flex;align-items:center;width:max-content;margin-top:10px;border:1px solid var(--border);background:var(--surface2);color:var(--blue);border-radius:999px;padding:5px 10px;font-size:12px;font-weight:900}
@@ -68,6 +80,8 @@ h1{font-family:'Playfair Display',serif;font-size:clamp(34px,5vw,56px);line-heig
 .detail p{color:var(--text2);line-height:1.6;font-size:14px;margin-bottom:12px}
 .detail-box{background:var(--surface2);border:1px solid var(--border);border-radius:10px;padding:12px;color:var(--text2);font-size:13.5px;line-height:1.5}
 .detail-box strong{display:block;color:var(--text);margin-bottom:4px}
+.know-list{display:grid;gap:7px;margin-top:10px;background:rgba(25,118,79,.08);border:1px solid rgba(25,118,79,.18);border-radius:10px;padding:12px;color:var(--text2);font-size:13.5px;line-height:1.45}
+.know-list strong{color:var(--green)}
 .detail-more{margin-top:10px;background:rgba(26,80,192,.08);border:1px solid rgba(26,80,192,.18);border-radius:10px;padding:12px;color:var(--text2);font-size:13.5px;line-height:1.5}
 .detail-more strong{display:block;color:var(--blue);margin-bottom:4px}
 .detail-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
@@ -80,6 +94,7 @@ h1{font-family:'Playfair Display',serif;font-size:clamp(34px,5vw,56px);line-heig
 .cat-law::before{border-color:var(--amber)}.cat-law .tag,.detail[data-cat="law"] .detail-cat{color:var(--amber)}
 .cat-case::before{border-color:var(--purple)}.cat-case .tag,.detail[data-cat="case"] .detail-cat{color:var(--purple)}
 .cat-treaty::before{border-color:var(--text3)}.cat-treaty .tag,.detail[data-cat="treaty"] .detail-cat{color:var(--text3)}
+.kind-amendment::before{border-color:var(--red)}.kind-amendment .tag,.detail[data-kind="amendment"] .detail-cat{color:var(--red)}
 @media(max-width:860px){.hero{grid-template-columns:1fr}.search{width:100%;margin-left:0}.event{grid-template-columns:78px 1fr}.detail{top:54px}.detail-body{grid-template-columns:1fr}.detail h2{font-size:24px}.detail p{margin-bottom:8px}}
 @media(max-width:560px){.page{padding:18px 14px 42px}.topbar{padding:0 14px}.event{grid-template-columns:1fr}.year{font-size:22px}.timeline{padding-left:20px}.event::before{left:-19px}.hero-main{padding:22px}.detail{padding:14px}.detail-box{padding:10px}.study-link{width:100%}}
 </style>
@@ -101,11 +116,13 @@ h1{font-family:'Playfair Display',serif;font-size:clamp(34px,5vw,56px);line-heig
     <aside class="stat">
       <strong id="eventCount">0</strong>
       <span>Events showing</span>
+      <div class="viewed-stat"><b id="viewedCount">0</b> viewed</div>
     </aside>
   </section>
 
   <section class="controls">
     <div class="filter-row" id="filters"></div>
+    <div class="coverage-note" id="coverageNote"></div>
   </section>
 
   <section class="layout">
@@ -242,6 +259,7 @@ const EVENTS = [
 
 const CAT_LABELS = {
   all:'All',
+  amendment:'Amendments',
   founding:'Founding',
   constitution:'Constitution',
   rights:'Rights',
@@ -249,6 +267,9 @@ const CAT_LABELS = {
   case:'Cases',
   treaty:'Treaties'
 };
+
+const FILTER_ORDER = ['all','amendment','founding','constitution','rights','law','case','treaty'];
+const TIMELINE_VISITED_KEY = 'fcleTimelineVisited';
 
 const TOPIC_BY_EVENT_ID = {
   '1215-magna-carta':'magna-carta',
@@ -383,14 +404,87 @@ function studyHref(event) {
 
 let activeCat = 'all';
 let activeId = 0;
+let timelineVisited = loadTimelineVisited();
+
+function loadTimelineVisited() {
+  try {
+    const parsed = JSON.parse(localStorage.getItem(TIMELINE_VISITED_KEY) || '{}');
+    return parsed && typeof parsed === 'object' ? parsed : {};
+  } catch (e) {
+    return {};
+  }
+}
+
+function saveTimelineVisited() {
+  localStorage.setItem(TIMELINE_VISITED_KEY, JSON.stringify(timelineVisited));
+}
+
+function isAmendment(event) {
+  return /^\d+(st|nd|rd|th) Amendment$/.test(event.title);
+}
+
+function eventKind(event) {
+  return isAmendment(event) ? 'amendment' : event.cat;
+}
+
+function eventLabel(event) {
+  return CAT_LABELS[eventKind(event)] || CAT_LABELS[event.cat];
+}
+
+function filterMatches(event, cat) {
+  if (cat === 'all') return true;
+  if (cat === 'amendment') return isAmendment(event);
+  return event.cat === cat;
+}
+
+function eventPrinciple(event) {
+  if (isAmendment(event)) return 'Constitutional amendment / civil liberties';
+  const topic = TOPIC_BY_EVENT_ID[event.id] || '';
+  if (topic.includes('clause') || topic.includes('amend')) return 'Constitutional rights and clauses';
+  if (event.cat === 'case') return 'Judicial review and constitutional interpretation';
+  if (event.cat === 'law') return 'Congressional power and public policy';
+  if (event.cat === 'treaty') return 'Foreign affairs and national power';
+  if (event.cat === 'constitution') return 'Constitutional structure and federalism';
+  return 'Founding principles and civic ideals';
+}
+
+function topicName(topicId) {
+  if (!topicId) return 'Study Tool';
+  return topicId.split('-').map(word => {
+    if (word === 'us') return 'U.S.';
+    if (word === 'dc') return 'D.C.';
+    if (word === 'nyt') return 'New York Times';
+    return word ? word[0].toUpperCase() + word.slice(1) : word;
+  }).join(' ');
+}
+
+function updateTimelineProgress() {
+  const viewed = EVENTS.filter(event => timelineVisited[event.id]).length;
+  const viewedEl = document.getElementById('viewedCount');
+  if (viewedEl) viewedEl.textContent = viewed;
+  document.querySelectorAll('.event[data-id]').forEach(item => {
+    const wasViewed = !!timelineVisited[item.dataset.id];
+    item.classList.toggle('visited', wasViewed);
+    const viewedTag = item.querySelector('.event-viewed');
+    if (viewedTag) viewedTag.style.display = wasViewed ? 'inline-flex' : 'none';
+  });
+}
+
+function markTimelineVisited(id) {
+  if (!id) return;
+  timelineVisited[id] = true;
+  saveTimelineVisited();
+  updateTimelineProgress();
+}
 
 function buildFilters() {
   const row = document.getElementById('filters');
   row.innerHTML = '';
-  Object.keys(CAT_LABELS).forEach(cat => {
+  FILTER_ORDER.forEach(cat => {
     const btn = document.createElement('button');
+    const count = EVENTS.filter(event => filterMatches(event, cat)).length;
     btn.className = `chip cat-${cat}` + (cat === activeCat ? ' on' : '');
-    btn.textContent = CAT_LABELS[cat];
+    btn.textContent = `${CAT_LABELS[cat]} (${count})`;
     btn.onclick = () => setCat(cat);
     row.appendChild(btn);
   });
@@ -401,6 +495,10 @@ function buildFilters() {
   search.placeholder = 'Search timeline';
   search.oninput = renderTimeline;
   row.appendChild(search);
+  const note = document.getElementById('coverageNote');
+  if (note) {
+    note.innerHTML = `<strong>Coverage:</strong> includes all 27 amendments, major founding events, landmark Supreme Court cases, laws, and treaties. This is an FCLE-focused study timeline, not an exhaustive U.S. history timeline. <span>${EVENTS.length} total entries</span>`;
+  }
 }
 
 function setCat(cat) {
@@ -412,8 +510,8 @@ function setCat(cat) {
 function filteredEvents() {
   const q = (document.getElementById('search')?.value || '').trim().toLowerCase();
   return EVENTS.filter(event => {
-    const catMatch = activeCat === 'all' || event.cat === activeCat;
-    const text = `${event.year} ${event.title} ${event.why} ${event.hook} ${CAT_LABELS[event.cat]}`.toLowerCase();
+    const catMatch = filterMatches(event, activeCat);
+    const text = `${event.year} ${event.title} ${event.why} ${event.hook} ${event.more || ''} ${eventLabel(event)} ${CAT_LABELS[event.cat]}`.toLowerCase();
     return catMatch && (!q || text.includes(q));
   });
 }
@@ -432,7 +530,9 @@ function renderTimeline() {
   list.forEach((event, index) => {
     event.id = event.id || `${event.year}-${event.title.replace(/[^a-z0-9]+/gi,'-').toLowerCase()}`;
     const item = document.createElement('article');
-    item.className = `event cat-${event.cat}` + (event.id === activeId ? ' active' : '');
+    const viewed = !!timelineVisited[event.id];
+    item.className = `event cat-${event.cat} kind-${eventKind(event)}${event.id === activeId ? ' active' : ''}${viewed ? ' visited' : ''}`;
+    item.dataset.id = event.id;
     item.tabIndex = 0;
     item.setAttribute('role', 'button');
     item.setAttribute('aria-label', `Show ${event.title} details`);
@@ -446,7 +546,10 @@ function renderTimeline() {
     item.innerHTML = `
       <div>
         <div class="year">${event.year}</div>
-        <div class="tag">${CAT_LABELS[event.cat]}</div>
+        <div class="tag-row">
+          <div class="tag">${eventLabel(event)}</div>
+          <div class="event-viewed" style="${viewed ? '' : 'display:none'}">Viewed</div>
+        </div>
       </div>
       <div>
         <div class="event-title">${event.title}</div>
@@ -465,6 +568,7 @@ function setActive(id, rerender = true) {
   activeId = id;
   const event = EVENTS.find(item => item.id === id);
   if (!event) return;
+  markTimelineVisited(id);
   if (rerender) {
     document.querySelectorAll('.event').forEach(item => item.classList.remove('active'));
     const all = filteredEvents();
@@ -473,10 +577,13 @@ function setActive(id, rerender = true) {
   }
   const detail = document.getElementById('detail');
   detail.dataset.cat = event.cat;
+  detail.dataset.kind = eventKind(event);
+  const topicId = TOPIC_BY_EVENT_ID[event.id];
+  const topicText = topicName(topicId);
   detail.innerHTML = `
     <div class="detail-body">
       <div>
-        <div class="detail-cat">${CAT_LABELS[event.cat]}</div>
+        <div class="detail-cat">${eventLabel(event)}</div>
         <h2>${event.title}</h2>
         <div class="detail-year">${event.year}</div>
         <div class="detail-actions"><a class="study-link" href="${studyHref(event)}">Open corresponding Study Tool topic</a></div>
@@ -484,9 +591,16 @@ function setActive(id, rerender = true) {
       <div>
         <p>${event.why}</p>
         <div class="detail-box"><strong>FCLE connection</strong>${event.hook}</div>
+        <div class="know-list">
+          <div><strong>Key date:</strong> ${event.year}</div>
+          <div><strong>Main idea:</strong> ${event.why}</div>
+          <div><strong>Principle:</strong> ${eventPrinciple(event)}</div>
+          <div><strong>Related topic:</strong> ${topicText}</div>
+        </div>
         ${event.more ? `<div class="detail-more"><strong>Remember</strong>${event.more}</div>` : ''}
       </div>
     </div>`;
+  updateTimelineProgress();
 }
 
 const thBtn = document.getElementById('themeBtn');
