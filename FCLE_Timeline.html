@@ -127,7 +127,17 @@ button,a,summary{touch-action:manipulation}
   .detail p{font-size:16px;line-height:1.5;margin:8px 0 0}.detail:not(:has(.detail-extra[open])) .detail-preview{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
   .detail-content{display:block;max-height:none;overflow:visible;padding-bottom:14px}.detail-extra>summary{font-size:14px}.detail-box,.know-list,.detail-more{padding:12px;font-size:16px;line-height:1.5}.detail-content .know-list,.detail-content .detail-more{margin-top:10px}
 }
-@media(max-height:500px) and (max-width:900px){.detail{max-height:45svh}.detail-preview{display:none!important}.detail h2{font-size:18px}}
+@media(max-width:900px){
+  .topbar{position:static}
+  .detail{position:static;top:auto;z-index:auto;max-height:none;overflow:visible;box-shadow:none;backdrop-filter:none}
+  .detail-content{max-height:none;overflow:visible}
+  .timeline{gap:12px}
+  .event{scroll-margin-top:16px}
+  .event.active{border-radius:8px 8px 0 0;box-shadow:none}
+  .event.active .event-copy{display:none}
+  .event.active+.detail{margin-top:-12px;padding:0 14px 12px;border:1px solid var(--blue);border-top:0;border-radius:0 0 8px 8px}
+  .event.active+.detail .detail-heading{display:none}
+}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
 </style>
 </head>
@@ -159,7 +169,7 @@ button,a,summary{touch-action:manipulation}
   </section>
 
   <section class="layout">
-    <aside class="detail" id="detail" data-cat="founding"></aside>
+    <aside class="detail" id="detail" data-cat="founding" aria-labelledby="selectedEventTitle"></aside>
     <div class="timeline" id="timeline"></div>
   </section>
 </main>
@@ -557,6 +567,9 @@ function filteredEvents() {
 function renderTimeline() {
   const list = filteredEvents();
   const wrap = document.getElementById('timeline');
+  const detail = document.getElementById('detail');
+  // Keep the shared panel alive when rebuilding the mobile event list.
+  if (wrap.contains(detail)) wrap.before(detail);
   document.getElementById('eventCount').textContent = list.length;
   if (!list.length) {
     wrap.innerHTML = '<div class="empty">No timeline events match this filter.</div>';
@@ -574,6 +587,7 @@ function renderTimeline() {
     item.tabIndex = 0;
     item.setAttribute('role', 'button');
     item.setAttribute('aria-label', `Show ${event.title} details`);
+    item.setAttribute('aria-controls', 'detail');
     item.onclick = () => setActive(event.id);
     item.onkeydown = e => {
       if (e.target === item && (e.key === 'Enter' || e.key === ' ')) {
@@ -602,6 +616,18 @@ function renderTimeline() {
   setActive(active.id, false);
 }
 
+function placeTimelineDetail() {
+  const wrap = document.getElementById('timeline');
+  const detail = document.getElementById('detail');
+  const active = wrap.querySelector('.event.active');
+  if (window.matchMedia('(max-width:900px)').matches && active) {
+    if (active.nextElementSibling !== detail) active.after(detail);
+  } else if (detail.nextElementSibling !== wrap) {
+    wrap.before(detail);
+  }
+}
+window.addEventListener('resize', placeTimelineDetail);
+
 function setActive(id, rerender = true) {
   activeId = id;
   const event = EVENTS.find(item => item.id === id);
@@ -623,7 +649,7 @@ function setActive(id, rerender = true) {
     <div class="detail-heading">
       <div>
         <div class="detail-cat">${eventLabel(event)}</div>
-        <h2>${event.title}</h2>
+        <h2 id="selectedEventTitle">${event.title}</h2>
         <div class="detail-year">${event.year}</div>
       </div>
       <a class="study-link" href="${studyHref(event)}">Study topic</a>
@@ -642,6 +668,13 @@ function setActive(id, rerender = true) {
         ${event.more ? `<div class="detail-more"><strong>Remember</strong>${event.more}</div>` : ''}
       </div>
     </details>`;
+  document.querySelectorAll('.event').forEach(item => {
+    item.setAttribute('aria-expanded', String(item.classList.contains('active')));
+  });
+  placeTimelineDetail();
+  if (rerender && window.matchMedia('(max-width:900px)').matches) {
+    document.querySelector('.event.active')?.scrollIntoView({block:'start'});
+  }
   updateTimelineProgress();
 }
 
@@ -660,6 +693,9 @@ if (requestedEventId && EVENTS.some(event => event.id === requestedEventId)) act
 applyTheme(localStorage.getItem('fcleTheme') === 'dark');
 buildFilters();
 renderTimeline();
+if (requestedEventId && window.matchMedia('(max-width:900px)').matches) {
+  document.querySelector('.event.active')?.scrollIntoView({block:'start'});
+}
 </script>
 </body>
 </html>
