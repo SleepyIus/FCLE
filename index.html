@@ -7,8 +7,8 @@
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Source+Sans+3:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
-:root{--bg:#f4f0e8;--surface:#ebe5d8;--surface2:#ded7c9;--border:#c7bda9;--text:#17140e;--text2:#474035;--text3:#7d7364;--blue:#1a50c0;--red:#b8202f;--green:#19764f;--amber:#a46a12;--shadow:0 18px 45px rgba(55,42,25,.12)}
-[data-theme="dark"]{--bg:#0e1119;--surface:#171d2a;--surface2:#20283a;--border:#2d3852;--text:#edf1f7;--text2:#a8b3c8;--text3:#6f7a94;--blue:#5d96f7;--red:#ef6670;--green:#40bd87;--amber:#ecb04d;--shadow:0 18px 50px rgba(0,0,0,.35)}
+:root{--bg:#f4f0e8;--surface:#ebe5d8;--surface2:#ded7c9;--border:#c7bda9;--text:#17140e;--text2:#474035;--text3:#6b6254;--blue:#1a50c0;--red:#b8202f;--green:#19764f;--amber:#a46a12;--shadow:0 18px 45px rgba(55,42,25,.12)}
+[data-theme="dark"]{--bg:#0e1119;--surface:#171d2a;--surface2:#20283a;--border:#2d3852;--text:#edf1f7;--text2:#a8b3c8;--text3:#9ca9c1;--blue:#5d96f7;--red:#ef6670;--green:#40bd87;--amber:#ecb04d;--shadow:0 18px 50px rgba(0,0,0,.35)}
 body{font-family:'Source Sans 3',sans-serif;background:var(--bg);color:var(--text);min-height:100vh}
 a{text-decoration:none;color:inherit}
 button{font:inherit}
@@ -20,10 +20,13 @@ button{font:inherit}
 .brand-title{font-family:'Playfair Display',serif;font-size:24px;font-weight:900;line-height:1}
 .theme-btn{border:1px solid var(--border);background:var(--surface);color:var(--text2);border-radius:9px;padding:8px 12px;font-weight:700;cursor:pointer}
 .theme-btn:hover{border-color:var(--blue);color:var(--blue)}
-.hero{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(320px,.85fr);gap:18px;align-items:stretch;margin-bottom:18px}
+.hub-main{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(300px,.85fr);gap:18px}
+.hero{min-width:0}
+.hub-main>.panel{grid-column:2;grid-row:1}
+.hub-main>.tools,.hub-main>.feedback-panel,.hub-main>.competency-section{grid-column:1/-1}
 .hero-main,.panel,.tool-card,.competency{background:var(--surface);border:1px solid var(--border);border-radius:12px;box-shadow:var(--shadow)}
 .hero-main{padding:30px}
-h1{font-family:'Playfair Display',serif;font-size:clamp(36px,6vw,62px);font-weight:900;line-height:.98;margin-bottom:14px;max-width:760px}
+h1{font-family:'Playfair Display',serif;font-size:48px;font-weight:900;line-height:1.1;margin-bottom:14px;max-width:760px}
 .lead{font-size:16px;color:var(--text2);line-height:1.65;max-width:720px}
 .panel{padding:20px}
 .panel-title{font-size:11px;font-weight:900;letter-spacing:.1em;text-transform:uppercase;color:var(--text3);margin-bottom:12px}
@@ -48,6 +51,7 @@ h1{font-family:'Playfair Display',serif;font-size:clamp(36px,6vw,62px);font-weig
 .feedback-copy{color:var(--text2);font-size:14px;line-height:1.55}
 .feedback-action{display:inline-flex;align-items:center;justify-content:center;background:var(--blue);color:#fff;border-radius:10px;padding:11px 15px;font-weight:900;white-space:nowrap}
 .feedback-action:hover{opacity:.9}
+[data-theme="dark"] .feedback-action{color:var(--bg)}
 .section-head{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;margin:24px 0 10px}
 .section-head h2{font-family:'Playfair Display',serif;font-size:26px}
 .section-head p{color:var(--text3);font-size:13px}
@@ -61,8 +65,24 @@ h1{font-family:'Playfair Display',serif;font-size:clamp(36px,6vw,62px);font-weig
 .comp-title{font-weight:900;margin-bottom:5px}
 .comp-copy{font-size:13px;color:var(--text2);line-height:1.45}
 .footer{margin-top:24px;padding-top:16px;border-top:1px solid var(--border);color:var(--text3);font-size:12px}
-@media(max-width:860px){.hero{grid-template-columns:1fr}.tools,.competencies{grid-template-columns:1fr 1fr}.hero-main{padding:24px}}
-@media(max-width:560px){.page{padding:16px 14px 36px}.top{align-items:flex-start}.tools,.competencies,.stats,.feedback-panel{grid-template-columns:1fr}.brand-title{font-size:21px}h1{font-size:38px}.section-head{display:block}.section-head p{margin-top:4px}.feedback-action{width:100%}}
+:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
+button,a{touch-action:manipulation}
+@media(max-width:860px){.hub-main{display:flex;flex-direction:column;gap:0}.tools,.competencies{grid-template-columns:1fr 1fr}.hero-main{padding:24px}.hub-main>.panel{margin-top:4px}}
+@media(max-width:560px){
+  .page{padding:16px 16px calc(28px + env(safe-area-inset-bottom))}
+  .top{gap:10px;margin-bottom:24px}.brand{gap:9px;min-width:0}.kicker{font-size:12px;letter-spacing:0;line-height:1.3}.brand-title{font-size:23px;line-height:1.2}.seal{flex-shrink:0;border-radius:8px}
+  .theme-btn{min-width:52px;min-height:44px;padding:8px;flex-shrink:0}
+  .hero-main{padding:0;border:0;border-radius:0;background:none;box-shadow:none}
+  h1{font-size:30px;line-height:1.15;margin-bottom:10px}.lead{font-size:16px;line-height:1.5}
+  .tools{gap:10px;margin:20px 0}.tool-card{padding:14px;min-height:210px;border-radius:8px;box-shadow:none;gap:8px;border-top:3px solid var(--blue);min-width:0}
+  .tool-card:nth-child(2){border-top-color:var(--green)}.tool-card:nth-child(3){border-top-color:var(--amber)}.tool-card:nth-child(4){border-top-color:var(--red)}
+  .tool-label{font-size:12px;letter-spacing:0}.tool-title{font-size:22px;line-height:1.2}.tool-copy{font-size:16px;line-height:1.4}.tool-meta{font-size:12px;line-height:1.4}
+  .panel{padding:16px;border-radius:8px;box-shadow:none}.panel-title{font-size:12px;letter-spacing:0}.stats{grid-template-columns:1fr 1fr}.stat{padding:12px;border-radius:6px}.stat strong{font-size:24px}.stat span{font-size:12px;letter-spacing:0}.sprint{font-size:16px}
+  .feedback-panel{grid-template-columns:1fr;gap:12px;padding:18px;border-radius:8px;border-left:4px solid var(--blue);box-shadow:none}.feedback-title{font-size:24px}.feedback-copy{font-size:16px}.feedback-action{width:100%;min-height:48px;border-radius:6px}
+  .section-head{display:block;margin-top:8px}.section-head h2{font-size:24px}.section-head p{margin-top:4px;font-size:14px}.competencies{grid-template-columns:1fr;gap:8px}.competency{min-height:0;padding:14px;border-radius:8px;box-shadow:none}.comp-num{font-size:12px;letter-spacing:0}.comp-title{font-size:18px}.comp-copy{font-size:16px}.footer{font-size:14px}
+}
+@media(max-width:359px){.tools{grid-template-columns:1fr}.tool-card{min-height:0}.kicker{max-width:150px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
 </style>
 </head>
 <body>
@@ -78,23 +98,12 @@ h1{font-family:'Playfair Display',serif;font-size:clamp(36px,6vw,62px);font-weig
     <button class="theme-btn" id="themeBtn" onclick="toggleTheme()">Dark</button>
   </header>
 
-  <main>
+  <main class="hub-main">
     <section class="hero">
       <div class="hero-main">
-        <h1>Focused civics review, built for repeat study.</h1>
-        <p class="lead">Use the reference tool for context, the timeline for sequence, the review guide for check-in questions, and flashcards for active recall across civic foundations, the Constitution, founding documents, laws, treaties, and landmark cases.</p>
+        <h1>FCLE Study Hub</h1>
+        <p class="lead">Explore civic foundations, the Constitution, founding documents, laws, treaties, and landmark cases.</p>
       </div>
-
-      <aside class="panel">
-        <div class="panel-title">Saved on this device</div>
-        <div class="stats">
-          <div class="stat"><strong id="topicsOpened">0</strong><span>Topics opened</span></div>
-          <div class="stat"><strong>97</strong><span>Reference topics</span></div>
-          <div class="stat"><strong id="cardsMarked">0</strong><span>Cards marked</span></div>
-          <div class="stat"><strong id="cardsReview">0</strong><span>Need review</span></div>
-        </div>
-        <p class="sprint">Next sprint: open one weak competency, read the exam tips, then mark ten flashcards as Got it, Almost, or Review.</p>
-      </aside>
     </section>
 
     <section class="tools" aria-label="Study tools">
@@ -124,6 +133,17 @@ h1{font-family:'Playfair Display',serif;font-size:clamp(36px,6vw,62px);font-weig
       </a>
     </section>
 
+    <aside class="panel" aria-label="Saved progress">
+      <div class="panel-title">Saved on this device</div>
+      <div class="stats">
+        <div class="stat"><strong id="topicsOpened">0</strong><span>Topics opened</span></div>
+        <div class="stat"><strong>97</strong><span>Reference topics</span></div>
+        <div class="stat"><strong id="cardsMarked">0</strong><span>Cards marked</span></div>
+        <div class="stat"><strong id="cardsReview">0</strong><span>Need review</span></div>
+      </div>
+      <p class="sprint">Next sprint: open one weak competency, read the exam tips, then mark ten flashcards as Got it, Almost, or Review.</p>
+    </aside>
+
     <section class="feedback-panel">
       <div>
         <div class="feedback-title">Help improve the hub</div>
@@ -132,7 +152,7 @@ h1{font-family:'Playfair Display',serif;font-size:clamp(36px,6vw,62px);font-weig
       <a class="feedback-action" href="mailto:abrahab@phsc.edu?subject=Recommendations%20for%20the%20FCLE%20Study%20Hub&body=Hello%2C%0A%0AThank%20you%20for%20taking%20a%20moment%20to%20help%20improve%20the%20FCLE%20Study%20Hub.%20Please%20fill%20out%20any%20sections%20that%20apply.%0A%0AWhich%20class%20did%20you%20take%3F%20Type%201%20for%20American%20Federal%20Government%20or%202%20for%20American%20History.%0A%5BType%201%20or%202%20here%5D%0A%0AWhich%20section%20were%20you%20using%3F%0A%5BStudy%20Tool%20%2F%20Flashcards%20%2F%20Timeline%20%2F%20Review%20Guide%20%2F%20Not%20sure%5D%0A%0AWhat%20did%20you%20like%3F%0A%5BType%20here%5D%0A%0AWhat%20did%20you%20not%20like%20or%20find%20frustrating%3F%0A%5BType%20here%5D%0A%0AWhat%20could%20we%20improve%3F%0A%5BType%20here%5D%0A%0AWhat%20content%2C%20examples%2C%20or%20features%20should%20we%20add%3F%0A%5BType%20here%5D%0A%0AOther%20comment(s)%20%2F%20recommendation(s)%3A%0A%5BType%20here%5D%0A%0AOptional%20name%20or%20section%3A%0A%5BType%20here%5D%0A">Send feedback</a>
     </section>
 
-    <section>
+    <section class="competency-section">
       <div class="section-head">
         <h2>Competency Map</h2>
         <p>Balanced coverage beats cramming one section.</p>

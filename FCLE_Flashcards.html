@@ -8,12 +8,12 @@
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
 :root{
   --bg:#f2efe8;--surface:#e8e4da;--surface2:#ddd8cc;--border:#c8c0b0;
-  --text:#18140c;--text2:#4a4538;--text3:#8a8070;
+  --text:#18140c;--text2:#4a4538;--text3:#6b6254;
   --accent:#1a50c0;--green:#1a9157;--red:#c0384a;--amber:#b87418;
 }
 [data-theme="dark"]{
   --bg:#0f1117;--surface:#181c27;--surface2:#1e2336;--border:#2a3050;
-  --text:#e8eaf2;--text2:#8b92b8;--text3:#555e85;
+  --text:#e8eaf2;--text2:#a8afce;--text3:#9aa4bd;
   --accent:#4f8ef7;--green:#3db87a;--red:#e05c6a;--amber:#e8a838;
 }
 html,body{height:100%;font-family:'Source Sans 3',sans-serif;background:var(--bg);color:var(--text);overflow-x:hidden}
@@ -28,6 +28,22 @@ a.back:hover{color:var(--accent)}
 .topbar-title span{color:var(--accent)}
 .icon-btn{background:var(--surface2);border:1px solid var(--border);border-radius:7px;padding:6px 12px;font-size:12px;font-weight:600;color:var(--text2);cursor:pointer;font-family:inherit;transition:.2s;white-space:nowrap}
 .icon-btn.on{background:var(--accent);color:#fff;border-color:var(--accent)}
+[data-theme="dark"] .filt.on,[data-theme="dark"] .icon-btn.on{color:var(--bg)}
+.export-menu{position:relative;flex-shrink:0}
+.export-menu>summary{list-style:none;display:flex;align-items:center;min-height:44px;cursor:pointer;font-size:14px;font-weight:600;padding:8px 12px;border:1px solid var(--border);border-radius:6px;background:var(--surface2)}
+.export-menu>summary::-webkit-details-marker{display:none}
+.export-options{position:absolute;right:0;top:calc(100% + 6px);display:grid;gap:8px;padding:10px;min-width:200px;background:var(--surface);border:1px solid var(--border);border-radius:8px;box-shadow:0 12px 28px rgba(0,0,0,.2);z-index:55}
+.export-options .icon-btn{min-height:44px;text-align:left;font-size:14px}
+.topbar{overflow:visible}
+.workspace-heading{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:14px}
+.workspace-heading h1{font-family:'Playfair Display',serif;font-size:26px}
+.deck-options{border-top:1px solid var(--border);border-bottom:1px solid var(--border);margin-bottom:14px}
+.deck-options>summary{cursor:pointer;min-height:48px;padding:12px 0;font-size:16px;font-weight:600;color:var(--accent)}
+.deck-options .filter-row{padding-top:8px;margin-bottom:16px}
+.deck-options .progress-actions{padding-bottom:14px}
+.mode-title,.mode-text{display:block}
+:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+button,a,summary,[role="button"]{touch-action:manipulation}
 /* ── LAYOUT ── */
 .page{max-width:1200px;margin:0 auto;padding:24px 20px 60px}
 /* ── MODE CHOICE ── */
@@ -117,7 +133,27 @@ a.back:hover{color:var(--accent)}
 .empty{text-align:center;padding:60px 20px;color:var(--text3)}
 .empty-icon{font-size:40px;margin-bottom:12px}
 /* ── MOBILE ── */
-@media(max-width:600px){.mode-options{grid-template-columns:1fr}.mode-choice h1{font-size:28px}.stats-row{grid-template-columns:1fr 1fr}#gridView{grid-template-columns:1fr 1fr}.study-q{font-size:15px;padding:24px 20px 16px}.study-a{padding:16px 20px}.topbar-title{display:none}}
+@media(max-width:600px){
+  .topbar{min-height:60px;height:auto;gap:8px;padding:8px 16px;padding-top:calc(8px + env(safe-area-inset-top))}
+  a.back{flex:1;font-size:14px;min-height:44px;white-space:nowrap;color:var(--text2)}.topbar-title,.topbar-fade{display:none}
+  .icon-btn{min-height:44px;font-size:14px;padding:8px 10px}
+  .page{padding:20px 16px calc(28px + env(safe-area-inset-bottom))}
+  .mode-choice{margin:12px auto 0;text-align:left}.mode-choice-kicker{font-size:12px;letter-spacing:0}.mode-choice h1{font-size:28px;margin-bottom:20px}
+  .mode-options{grid-template-columns:1fr;gap:12px}.mode-card{flex-direction:row;align-items:center;justify-content:flex-start;gap:18px;min-height:116px;padding:20px;border-radius:8px;border-left:4px solid var(--accent)}
+  .mode-card:nth-child(2){border-left-color:var(--green)}.mode-icon{margin:0;width:32px;flex-shrink:0}.mode-title{font-size:24px}.mode-text{font-size:16px;color:var(--text2)}
+  .workspace-heading h1{font-size:24px}.reset-btn{min-height:44px;font-size:14px;border-radius:6px;padding:8px 10px}
+  .filter-row{gap:8px}.filt{min-height:44px;font-size:14px;padding:8px 12px}.spacer{display:none}
+  .stats-row{grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin-bottom:16px}.stat{padding:10px 4px;border-radius:6px}.stat-l{font-size:12px;letter-spacing:0;text-transform:none;line-height:1.3}.stat-v{font-size:22px}
+  .progress-note{margin:0 0 16px;font-size:14px;gap:8px}.progress-actions{margin-left:auto}
+  #gridView{grid-template-columns:1fr;gap:12px}.fc{min-height:210px;border-radius:8px}.fc-badge{font-size:12px;letter-spacing:0;padding:14px 16px 0}.fc-q,.fc-a{font-size:16px;padding:16px;line-height:1.6}
+  .study-meta{gap:8px;margin-bottom:12px;align-items:flex-start}.study-counter{font-size:14px;white-space:nowrap}.study-cat{font-size:12px;letter-spacing:0;text-align:right}
+  .study-prog-bar{margin-bottom:12px}.study-card{min-height:300px;border-radius:8px;overflow-wrap:break-word}
+  .study-q{font-size:18px;padding:24px 20px;min-height:210px}.study-card.revealed .study-q{min-height:100px;flex:0;padding:18px 20px}
+  .study-a{font-size:16px;padding:18px 20px;min-height:150px}.study-hint{font-size:14px;padding:14px}
+  .study-btn,.nav-btn{min-height:48px;font-size:16px;border-radius:6px;padding:10px 6px}.study-actions{gap:8px}.study-btns{gap:6px}.kbd,.keyboard-note{display:none}
+}
+@media(min-width:481px) and (max-width:600px){#gridView{grid-template-columns:1fr 1fr}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
 </style>
 </head>
 <body>
@@ -125,8 +161,13 @@ a.back:hover{color:var(--accent)}
   <div class="topbar" id="topbar">
     <a class="back" href="index.html">← Back to Hub</a>
     <div class="topbar-title">FCLE <span>Flashcards</span></div>
-    <button class="icon-btn" onclick="exportAnki()">⬇ Anki Import (.txt)</button>
-    <button class="icon-btn" onclick="exportQuizlet()">⬇ Quizlet PDF</button>
+    <details class="export-menu">
+      <summary>Export</summary>
+      <div class="export-options">
+        <button class="icon-btn" onclick="exportAnki();this.closest('details').open=false">Anki Import (.txt)</button>
+        <button class="icon-btn" onclick="exportQuizlet();this.closest('details').open=false">Quizlet PDF</button>
+      </div>
+    </details>
     <button class="icon-btn" id="themeBtn" onclick="toggleTheme()">🌙 Dark</button>
   </div>
   <div class="topbar-fade" id="topbarFade"></div>
@@ -153,6 +194,9 @@ a.back:hover{color:var(--accent)}
     </div>
   </section>
   <div class="flash-workspace" id="flashWorkspace" hidden>
+    <div class="workspace-heading"><h1 id="modeHeading">Flashcards</h1><button class="reset-btn" onclick="showModeChoice()">Change mode</button></div>
+    <details class="deck-options">
+    <summary id="deckFilterSummary">Deck filters</summary>
     <div class="filter-row" id="filterRow"></div>
     <div class="stats-row">
       <div class="stat"><div class="stat-l">Total</div><div class="stat-v" id="sTotal">0</div></div>
@@ -160,25 +204,23 @@ a.back:hover{color:var(--accent)}
       <div class="stat"><div class="stat-l">⚑ Review</div><div class="stat-v" id="sReview" style="color:var(--red)">0</div></div>
       <div class="stat"><div class="stat-l">~ Almost</div><div class="stat-v" id="sAlmost" style="color:var(--amber)">0</div></div>
     </div>
-    <div class="progress-note">
-      <span id="progressNote">Progress is saved on this device.</span>
       <div class="progress-actions">
-        <button class="reset-btn" onclick="showModeChoice()">Change mode</button>
         <button class="reset-btn" onclick="resetProgress()">Reset card marks</button>
       </div>
+    </details>
+    <div class="progress-note">
+      <span id="progressNote">Progress is saved on this device.</span>
     </div>
     <div id="gridView"></div>
     <div id="studyView">
       <div class="study-wrap">
-        <div style="display:flex;justify-content:flex-end;margin-bottom:10px">
-          <button class="icon-btn" id="shuffleBtn" onclick="toggleShuffle()">🔀 Shuffle</button>
-        </div>
         <div class="study-prog-bar"><div class="study-prog-fill" id="studyProg"></div></div>
         <div class="study-meta">
           <span class="study-counter" id="studyCtr">1 / 1</span>
           <span class="study-cat" id="studyCat"></span>
+          <button class="icon-btn" id="shuffleBtn" onclick="toggleShuffle()">🔀 Shuffle</button>
         </div>
-        <div class="study-card" id="studyCard" onclick="flipStudy()">
+        <div class="study-card" id="studyCard" role="button" tabindex="0" aria-label="Reveal flashcard answer" aria-expanded="false" onclick="flipStudy()">
           <div class="study-q" id="studyQ"></div>
           <div class="study-divider" id="studyDiv" style="display:none"></div>
           <div class="study-a" id="studyA"></div>
@@ -195,7 +237,7 @@ a.back:hover{color:var(--accent)}
             <button class="nav-btn" onclick="studyNav(1)">Next →<span class="kbd">[L]</span></button>
           </div>
         </div>
-        <p style="text-align:center;font-size:12px;color:var(--text3);margin-top:12px">Space to flip · ← → or J/L to navigate · 1/2/3 to mark</p>
+        <p class="keyboard-note" style="text-align:center;font-size:12px;color:var(--text3);margin-top:12px">Space to flip · ← → or J/L to navigate · 1/2/3 to mark</p>
       </div>
     </div>
   </div>
@@ -518,6 +560,7 @@ function updateStats() {
   document.getElementById('sAlmost').textContent = CARDS.filter(c => status[cardKey(c)] === 'maybe').length;
   document.getElementById('progressNote').textContent =
     `${marked} card${marked===1?'':'s'} marked on this device · ${mastered} mastered`;
+  document.getElementById('deckFilterSummary').textContent = `Deck filters: ${curCat === 'all' ? 'All topics' : CAT_LABELS[curCat]}${curStatus ? ' / ' + (curStatus === 'review' ? 'Need review' : 'Almost') : ''} (${deck.length})`;
 }
 
 // ── GRID VIEW ──
@@ -530,11 +573,20 @@ function renderGrid() {
     const st = status[cardKey(card)] || '';
     const icon = st === 'review' ? '⚑' : st === 'maybe' ? '~' : '';
     const div = mk('div','fc','');
+    div.tabIndex = 0;
+    div.setAttribute('role','button');
+    div.setAttribute('aria-expanded','false');
     div.innerHTML = `<div class="fc-badge">${card.catLabel}</div>${icon?`<div class="fc-rv" style="color:${st==='review'?'var(--red)':'var(--amber)'}">${icon}</div>`:''}
 <div class="fc-q">${card.q}</div>
 <div class="fc-divider"></div>
 <div class="fc-a"><div class="fc-a-inner">${card.a}</div></div>`;
-    div.onclick = () => div.classList.toggle('flipped');
+    div.onclick = () => {
+      div.classList.toggle('flipped');
+      div.setAttribute('aria-expanded',String(div.classList.contains('flipped')));
+    };
+    div.onkeydown = e => {
+      if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); div.click(); }
+    };
     grid.appendChild(div);
   });
 }
@@ -543,12 +595,17 @@ function renderGrid() {
 function buildStudyDeck() { studyDeck = getDeck(); studyIdx = 0; studyFlipped = false; }
 
 function renderStudy() {
+  document.getElementById('studyCard').classList.remove('revealed');
+  document.getElementById('studyCard').setAttribute('aria-expanded','false');
   if (!studyDeck.length) {
     document.getElementById('studyQ').textContent = 'No cards match this filter.';
     document.getElementById('studyA').style.display = 'none';
     document.getElementById('studyDiv').style.display = 'none';
     document.getElementById('studyHint').style.display = 'none';
     document.getElementById('studyActions').style.display = 'none';
+    document.getElementById('studyCtr').textContent = '0 / 0';
+    document.getElementById('studyCat').textContent = '';
+    document.getElementById('studyProg').style.width = '0%';
     return;
   }
   const card = studyDeck[studyIdx];
@@ -566,6 +623,8 @@ function renderStudy() {
 function flipStudy() {
   if (studyFlipped || !studyDeck.length) return;
   studyFlipped = true;
+  document.getElementById('studyCard').classList.add('revealed');
+  document.getElementById('studyCard').setAttribute('aria-expanded','true');
   const card = studyDeck[studyIdx];
   const aEl = document.getElementById('studyA');
   aEl.innerHTML = '<div class="study-a-inner">' + card.a + '</div>';
@@ -576,6 +635,7 @@ function flipStudy() {
 }
 
 function studyNav(dir) {
+  if (!studyDeck.length) return;
   studyIdx = (studyIdx + dir + studyDeck.length) % studyDeck.length;
   renderStudy();
 }
@@ -605,6 +665,7 @@ function chooseMode(mode) {
   isStudy = mode === 'study';
   document.getElementById('modeChoice').hidden = true;
   document.getElementById('flashWorkspace').hidden = false;
+  document.getElementById('modeHeading').textContent = isStudy ? 'Study mode' : 'Grid mode';
   document.getElementById('gridView').style.display = isStudy ? 'none' : 'grid';
   document.getElementById('studyView').style.display = isStudy ? 'block' : 'none';
   if (isStudy) {
@@ -630,10 +691,11 @@ function showModeChoice() {
 // ── KEYBOARD ──
 document.addEventListener('keydown', e => {
   if (!isStudy) return;
-  if (e.code === 'Space') { e.preventDefault(); flipStudy(); }
+  if (e.target.closest('button,a,input,select,textarea,summary')) return;
+  if (e.code === 'Space' || (e.key === 'Enter' && e.target.id === 'studyCard')) { e.preventDefault(); flipStudy(); }
   else if (e.code === 'ArrowRight' || e.key === 'l' || e.key === 'L') studyNav(1);
   else if (e.code === 'ArrowLeft' || e.key === 'j' || e.key === 'J') studyNav(-1);
-  else if (e.key === '1') markCard('');
+  else if (e.key === '1') markCard('mastered');
   else if (e.key === '2') markCard('maybe');
   else if (e.key === '3') markCard('review');
 });

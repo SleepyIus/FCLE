@@ -6,8 +6,8 @@
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Source+Sans+3:wght@300;400;500;600&display=swap" rel="stylesheet">
 <style>
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
-:root{--bg:#f2efe8;--sf:#e8e4da;--s2:#ddd8cc;--bd:#c8c0b0;--tx:#18140c;--t2:#4a4538;--t3:#8a8070;--bl:#1a50c0;--rd:#b82020;--gd:#a06810;--gn:#1a8060}
-[data-theme="dark"]{--bg:#090d18;--sf:#111827;--s2:#182035;--bd:#1e2d4a;--tx:#e8edf8;--t2:#8a9bc0;--t3:#4a5a7a;--bl:#4f8ef7;--rd:#e05050;--gd:#e8a838;--gn:#38b890}
+:root{--bg:#f2efe8;--sf:#e8e4da;--s2:#ddd8cc;--bd:#c8c0b0;--tx:#18140c;--t2:#4a4538;--t3:#6b6254;--bl:#1a50c0;--rd:#b82020;--gd:#a06810;--gn:#1a8060}
+[data-theme="dark"]{--bg:#090d18;--sf:#111827;--s2:#182035;--bd:#1e2d4a;--tx:#e8edf8;--t2:#a8b5d0;--t3:#9daac4;--bl:#4f8ef7;--rd:#e05050;--gd:#e8a838;--gn:#38b890}
 html,body{height:100%;font-family:'Source Sans 3',sans-serif;background:var(--bg);color:var(--tx)}
 body{display:flex;overflow:hidden;height:100%}
 button{font-family:inherit;cursor:pointer}
@@ -27,6 +27,8 @@ a.back:hover{color:var(--bl)}
 .timeline-side:hover{border-color:var(--gn);color:var(--gn)}
 .feedback-side{width:100%;background:rgba(221,216,204,.78);border:1px solid var(--bd);border-radius:14px;padding:13px 14px;font-size:14px;font-weight:900;color:var(--tx);display:flex;align-items:center;gap:6px;text-decoration:none;transition:.2s;margin-bottom:10px;min-height:52px}
 .feedback-side:hover{border-color:var(--bl);color:var(--bl)}
+[data-theme="dark"] .feedback-side{background:var(--s2)}
+[data-theme="dark"] .fbtn-s{color:var(--bg)}
 .srch{padding:0;margin:0 2px;flex-shrink:0}
 .srch input{width:100%;background:rgba(232,228,218,.82);border:1px solid var(--bd);border-radius:16px;color:var(--tx);font-family:inherit;font-size:15px;padding:13px 14px;outline:none;box-shadow:0 10px 24px rgba(55,42,25,.08)}
 [data-theme="dark"] .srch input{background:rgba(17,24,39,.88)}
@@ -234,41 +236,56 @@ nav::-webkit-scrollbar-thumb{background:var(--bd)}
 .modal-nav::-webkit-scrollbar{width:3px}
 .modal-nav::-webkit-scrollbar-thumb{background:var(--bd)}
 
+:focus-visible{outline:3px solid var(--bl);outline-offset:3px}
+[hidden]{display:none!important}
+button,a{touch-action:manipulation}
+.sb-top{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:14px}
+.sb-top .back,.sb-top .thbtn{margin-bottom:0;min-height:44px}
+.ni{width:calc(100% - 10px);text-align:left;font-family:inherit}
+.ni .dot{flex-shrink:0}.comp-header{width:100%;text-align:left;font-family:inherit}
+.search-status{font-size:14px;color:var(--t2);padding:8px 4px 0;line-height:1.4}
+.search-status:empty{display:none}
+.tpopup,.fp{min-height:0}.tpopup-meta{min-width:0}
+.tbody,.fb{min-height:0;overscroll-behavior:contain;overflow-wrap:break-word}
+.tbody table{display:block;max-width:100%;overflow-x:auto}
+.study-topic-title,.study-topic-tag,.study-acc-meta{display:block}
+.study-acc-panel[inert]{visibility:hidden}
 @media(max-width:900px){
-  body{flex-direction:column;background:linear-gradient(180deg,var(--bg),var(--s2))}
-  .layout{flex:1;overflow:hidden}
-  .sidebar{
-    width:100%!important;
-    border-right:none;
-    flex:1;
-    overflow:hidden;
-    background:
-      radial-gradient(circle at 10% 0%,rgba(26,80,192,.12),transparent 34%),
-      radial-gradient(circle at 92% 16%,rgba(26,122,64,.12),transparent 30%),
-      var(--bg);
-    padding:12px
-  }
+  html,body{height:auto;min-height:100%;overflow:visible}
+  body{display:block}.layout{display:block;height:auto;overflow:visible}
+  .sidebar{width:100%;padding:16px;gap:12px;overflow:visible;border:0;background:var(--bg)}
   .main{display:none!important}
-  .mob-hint{display:block}
-  .mob-legend{display:flex}
-  .sb-head{padding:16px}
-  .sb-course{font-size:24px}
-  .sb-sub{font-size:10px;margin-bottom:10px}
-  .mob-hint{font-size:30px;line-height:1;padding:18px 16px 10px;border-top:1px solid var(--bd)}
-  .srch{margin:0 2px 12px}
-  .srch input{padding:15px 16px;font-size:16px}
-  nav{padding:0 2px 28px}
-  .comp-header{padding:15px 16px}
-  .comp-title{font-size:12px;color:var(--tx);letter-spacing:.08em}
-  .comp-arrow{font-size:12px;margin-right:4px;color:var(--tx)}
-  .ni{padding:11px 13px;font-size:14px}
-  .tpopup{width:96vw;max-height:92vh;border-radius:16px}
-  .tpopup-head{padding:16px 16px 0}
-  #ttitle{font-size:20px}
-  .tabs{padding:0 12px;margin-top:8px}
-  .tbtn{font-size:11.5px;padding:7px 9px}
-  .tbody{padding:14px 14px 28px}
+  .sb-head{padding:14px;border-radius:8px;background:var(--sf);box-shadow:none;backdrop-filter:none}
+  [data-theme="dark"] .sb-head{background:var(--sf)}
+  .sb-top{margin-bottom:12px}.sb-top .back{font-size:14px;color:var(--t2)}.thbtn{font-size:14px;border-radius:6px;padding:8px 10px}
+  .sb-course{font-size:26px;line-height:1.15}
+  .sb-links{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+  .fbtn-s,.timeline-side,.feedback-side{margin:0;padding:10px;min-height:46px;font-size:14px;border-radius:6px;box-shadow:none;line-height:1.3}
+  .fbtn-s{background:var(--bl)}.timeline-side{background:var(--s2);border-color:var(--gn)}
+  .feedback-side{grid-column:1/-1;justify-content:center;background:var(--s2);border-left:3px solid var(--bl)}
+  .mob-hint,.mob-legend{display:none}
+  .srch{position:sticky;top:0;z-index:10;padding:8px 0;margin:0;background:var(--bg)}
+  .srch input{padding:12px;font-size:16px;min-height:48px;border-radius:8px;box-shadow:none;background:var(--sf)}
+  nav{overflow:visible;padding:0 0 env(safe-area-inset-bottom)}
+  .comp-header{padding:16px 14px;min-height:64px;border-radius:8px;scroll-margin-top:76px;margin-bottom:10px;box-shadow:none}
+  .comp-title{font-size:14px;letter-spacing:0;text-transform:none;line-height:1.4}.comp-arrow{font-size:12px;margin-right:4px}
+  .comp-group{margin-left:8px}.sl{font-size:12px;letter-spacing:0;padding-left:14px}
+  .ni{padding:12px;font-size:16px;min-height:48px;line-height:1.4;border-radius:6px;background:var(--sf)}
+  .tpopup,.tpopup.show{inset:0;top:0;left:0;transform:none;width:100%;height:100%;height:100dvh;max-height:none;border:0;border-radius:0}
+  .tpopup-head{padding:calc(14px + env(safe-area-inset-top)) 16px 0;gap:8px}
+  #ttitle{font-size:22px;overflow-wrap:break-word}.tcomp{font-size:12px;letter-spacing:0}#ttag{font-size:14px;line-height:1.4}
+  .tpopup-close,.xb{width:44px;height:44px;min-width:44px;font-size:20px;border-radius:6px}
+  .timeline-return{font-size:14px;min-height:44px;border-radius:6px}
+  .tabs-wrap{margin-top:12px}.tabs{padding:0;margin:0;scroll-padding:12px}
+  .tbtn,.ftab{font-size:14px;min-height:48px;padding:12px}.tabs-fade{width:28px}
+  .tbody{padding:20px 16px calc(28px + env(safe-area-inset-bottom))}
+  .tbody p,.tbody li,.box p,.box li,.et p,.et li,.cc .cd{font-size:16px;line-height:1.65}.tbody h4{font-size:14px;letter-spacing:0}.bt,.cc .cy{font-size:12px;letter-spacing:0}
+  .fp{width:100%;height:100%;height:100dvh;border:0}.fh{padding:calc(12px + env(safe-area-inset-top)) 16px 12px}.fh h2{font-size:22px}
+  .fb{padding:16px 16px calc(28px + env(safe-area-inset-bottom))}.fi,.ab,.ad p,.ad li{font-size:16px}.ab{padding:14px 12px;min-height:48px}.ab .qn{font-size:12px}
+  html.dialog-open,body.dialog-open{overflow:hidden}
 }
+@media(max-height:500px) and (max-width:900px){.tpopup-head{padding-top:8px}#ttag{display:none}.tabs-wrap{margin-top:6px}.tbtn{padding:8px 12px;min-height:44px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
 </style>
 </head>
 <body>
@@ -281,16 +298,18 @@ nav::-webkit-scrollbar-thumb{background:var(--bd)}
 <div class="layout">
   <div class="sidebar">
     <div class="sb-head">
-      <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:14px">
+      <div class="sb-top">
         <a class="back" href="index.html">← Back to Hub</a>
         <button class="thbtn" id="thb" onclick="toggleTheme()">🌙 Dark</button>
       </div>
       <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:10px">
-        <div class="sb-course"><span style="color:var(--tx)">FCLE</span> <span style="color:#1a50c0">Study Hub</span></div>
+        <div class="sb-course"><span style="color:var(--tx)">FCLE</span> <span style="color:var(--bl)">Study Hub</span></div>
       </div>
+      <div class="sb-links">
       <button class="fbtn-s" onclick="openFinals()">📋&nbsp;&nbsp;Review Guide</button>
       <a class="timeline-side" href="FCLE_Timeline.html">⏳&nbsp;&nbsp;Interactive Timeline</a>
       <a class="feedback-side" href="mailto:abrahab@phsc.edu?subject=Recommendations%20for%20the%20FCLE%20Study%20Hub&body=Hello%2C%0A%0AThank%20you%20for%20taking%20a%20moment%20to%20help%20improve%20the%20FCLE%20Study%20Hub.%20Please%20fill%20out%20any%20sections%20that%20apply.%0A%0AWhich%20class%20did%20you%20take%3F%20Type%201%20for%20American%20Federal%20Government%20or%202%20for%20American%20History.%0A%5BType%201%20or%202%20here%5D%0A%0AWhich%20section%20were%20you%20using%3F%0A%5BStudy%20Tool%20%2F%20Flashcards%20%2F%20Timeline%20%2F%20Review%20Guide%20%2F%20Not%20sure%5D%0A%0AWhat%20did%20you%20like%3F%0A%5BType%20here%5D%0A%0AWhat%20did%20you%20not%20like%20or%20find%20frustrating%3F%0A%5BType%20here%5D%0A%0AWhat%20could%20we%20improve%3F%0A%5BType%20here%5D%0A%0AWhat%20content%2C%20examples%2C%20or%20features%20should%20we%20add%3F%0A%5BType%20here%5D%0A%0AOther%20comment(s)%20%2F%20recommendation(s)%3A%0A%5BType%20here%5D%0A%0AOptional%20name%20or%20section%3A%0A%5BType%20here%5D%0A">✉&nbsp;&nbsp;Help improve the hub</a>
+      </div>
       <div class="mob-hint">Select a Topic Below</div>
       <div class="mob-legend">
         <button type="button" class="mob-chip mc1" onclick="openCompFromChip(1)"><span class="ml-dot" style="background:#c0182a"></span>Civic Foundations</button>
@@ -299,8 +318,8 @@ nav::-webkit-scrollbar-thumb{background:var(--bd)}
         <button type="button" class="mob-chip mc4" onclick="openCompFromChip(4)"><span class="ml-dot" style="background:#b8860b"></span>Laws &amp; Cases</button>
       </div>
     </div>
-    <div class="srch"><input id="srch" type="text" placeholder="Search topics or keywords…" oninput="filterNav(this.value)"></div>
-    <nav id="nav"></nav>
+    <div class="srch"><input id="srch" type="search" aria-label="Search study topics" placeholder="Search topics or keywords…" oninput="filterNav(this.value)"><div class="search-status" id="searchStatus" role="status"></div></div>
+    <nav id="nav" aria-label="Study topics"></nav>
   </div>
   <div class="main" id="main">
     <div id="welcome">
@@ -346,7 +365,7 @@ nav::-webkit-scrollbar-thumb{background:var(--bd)}
 
 <!-- ── TOPIC POPUP ── -->
 <div class="tpopup-overlay" id="tpopupOverlay" onclick="closeTopic()"></div>
-<div class="tpopup" id="tpopup">
+<div class="tpopup" id="tpopup" role="dialog" aria-modal="true" aria-labelledby="ttitle" tabindex="-1">
   <div class="tpopup-head">
     <div class="tpopup-meta">
       <div class="tcomp"><div class="dot" id="tdot"></div><span id="tclabel"></span></div>
@@ -354,7 +373,7 @@ nav::-webkit-scrollbar-thumb{background:var(--bd)}
       <div id="ttag"></div>
       <button class="timeline-return" id="timelineReturnBtn" type="button" onclick="returnToTimeline()">← Back to Timeline</button>
     </div>
-    <button class="tpopup-close" onclick="closeTopic()">✕</button>
+    <button class="tpopup-close" aria-label="Close topic" onclick="closeTopic()">✕</button>
   </div>
   <div class="tabs-wrap" id="tabsWrap">
     <div class="tabs" id="tabsbar"></div>
@@ -364,8 +383,8 @@ nav::-webkit-scrollbar-thumb{background:var(--bd)}
 </div>
 </div>
 <div class="fo" id="fo" onclick="if(event.target===this)closeFinals()">
-  <div class="fp">
-    <div class="fh"><span>📋</span><h2>Review Guide</h2><button class="xb" onclick="closeFinals()">✕</button></div>
+  <div class="fp" role="dialog" aria-modal="true" aria-labelledby="reviewTitle" tabindex="-1">
+    <div class="fh"><span>📋</span><h2 id="reviewTitle">Review Guide</h2><button class="xb" aria-label="Close review guide" onclick="closeFinals()">✕</button></div>
     <div class="ftabs" id="ftabs"></div>
     <div class="fb" id="fbody"></div>
   </div>
@@ -726,7 +745,7 @@ function buildMainAccordions() {
           <span class="study-acc-count" id="studyCount${comp.id}">${opened}/${ids.length} opened</span>
           <span class="study-acc-arrow" id="studyArrow${comp.id}">▶</span>
         </button>
-        <div class="study-acc-panel" id="studyPanel${comp.id}">
+        <div class="study-acc-panel" id="studyPanel${comp.id}" inert>
           <div class="study-acc-body">${body}</div>
         </div>
       </section>`;
@@ -744,11 +763,16 @@ function toggleStudyAccordion(id, forceOpen) {
   const shouldOpen = forceOpen === true || (forceOpen !== false && !acc.classList.contains('open'));
   acc.classList.toggle('open', shouldOpen);
   head.setAttribute('aria-expanded', shouldOpen ? 'true' : 'false');
-  panel.style.maxHeight = shouldOpen ? panel.scrollHeight + 'px' : '0';
+  panel.inert = !shouldOpen;
+  panel.style.maxHeight = shouldOpen ? 'none' : '0';
 }
 
 function scrollToComp(cid) {
   const compId = Number(String(cid).replace('c',''));
+  if (window.matchMedia('(max-width:900px)').matches) {
+    openCompFromChip(compId);
+    return;
+  }
   if (compId) toggleStudyAccordion(compId, true);
   const el = document.querySelector('#studyAcc' + compId) || document.querySelector('[data-comp="' + cid + '"]');
   if (el) el.scrollIntoView({behavior:'smooth', block:'start'});
@@ -837,21 +861,14 @@ const DOT_COLORS = {1:'#c0182a',2:'#1a50c0',3:'#1a7a40',4:'#b8860b'};
 function toggleComp(id) {
   const grp = document.getElementById('cg'+id);
   const arrow = document.getElementById('ca'+id);
+  const head = document.querySelector(`.comp-header[data-comp="c${id}"]`);
   if (!grp || !arrow) return;
-  const isOpen = !grp.classList.contains('closed');
-  if (isOpen) {
-    grp.style.maxHeight = grp.scrollHeight + 'px';
-    requestAnimationFrame(() => {
-      grp.style.maxHeight = '0';
-      grp.classList.add('closed');
-      arrow.classList.remove('open');
-    });
-  } else {
-    grp.classList.remove('closed');
-    grp.style.maxHeight = grp.scrollHeight + 'px';
-    arrow.classList.add('open');
-    setTimeout(() => { grp.style.maxHeight = 'none'; }, 300);
-  }
+  const shouldOpen = grp.classList.contains('closed');
+  grp.classList.toggle('closed', !shouldOpen);
+  grp.style.maxHeight = shouldOpen ? 'none' : '0';
+  grp.inert = !shouldOpen;
+  arrow.classList.toggle('open', shouldOpen);
+  head.setAttribute('aria-expanded', String(shouldOpen));
 }
 
 function openCompFromChip(id) {
@@ -869,28 +886,56 @@ function buildNav() {
     let items = '';
     if (comp.topics) {
       comp.topics.forEach(id => {
-        if (T[id]) items += `<div class="ni" data-id="${id}" onclick="showTopic('${id}')"><span class="dot ${DOT_CLS[comp.id]}"></span>${T[id].label}</div>`;
+        if (T[id]) items += `<button type="button" class="ni" data-id="${id}" onclick="showTopic('${id}')"><span class="dot ${DOT_CLS[comp.id]}"></span>${T[id].label}</button>`;
       });
     }
     if (comp.subs) {
       comp.subs.forEach(sub => {
         items += `<div class="sl" style="padding-top:10px;opacity:.6">${sub.lbl}</div>`;
         sub.topics.forEach(id => {
-          if (T[id]) items += `<div class="ni" data-id="${id}" onclick="showTopic('${id}')"><span class="dot ${DOT_CLS[comp.id]}"></span>${T[id].label}</div>`;
+          if (T[id]) items += `<button type="button" class="ni" data-id="${id}" onclick="showTopic('${id}')"><span class="dot ${DOT_CLS[comp.id]}"></span>${T[id].label}</button>`;
         });
       });
     }
     nav.innerHTML += `
-      <div class="comp-header ch${comp.id}" data-comp="c${comp.id}" onclick="toggleComp(${comp.id})">
+      <button type="button" class="comp-header ch${comp.id}" data-comp="c${comp.id}" onclick="toggleComp(${comp.id})" aria-expanded="false" aria-controls="cg${comp.id}">
         <span class="comp-arrow" id="ca${comp.id}">▶</span>
         <span class="comp-title">Competency ${comp.id} — ${comp.label}</span>
-      </div>
-      <div class="comp-group closed" id="cg${comp.id}" style="max-height:0">${items}</div>`;
+      </button>
+      <div class="comp-group closed" id="cg${comp.id}" style="max-height:0" inert>${items}</div>`;
   });
 }
 
 // ── SHOW TOPIC ──
 let activeTab = {};
+let dialogTrigger = null;
+function syncDialogState() {
+  const topicOpen = document.getElementById('tpopup').classList.contains('show');
+  const reviewOpen = document.getElementById('fo').classList.contains('show');
+  const isOpen = topicOpen || reviewOpen;
+  document.body.classList.toggle('dialog-open', isOpen);
+  document.documentElement.classList.toggle('dialog-open', isOpen);
+  document.querySelectorAll('.sidebar,.main,.mob-bar').forEach(el => { el.inert = isOpen; });
+  if (!isOpen && dialogTrigger?.isConnected) dialogTrigger.focus({preventScroll:true});
+}
+document.addEventListener('keydown', e => {
+  const dialog = document.getElementById('fo').classList.contains('show')
+    ? document.querySelector('.fp') : document.querySelector('.tpopup.show');
+  if (!dialog) return;
+  if (e.key === 'Escape') {
+    e.preventDefault();
+    if (dialog.classList.contains('fp')) closeFinals();
+    else closeTopic();
+  } else if (e.key === 'Tab') {
+    const controls = [...dialog.querySelectorAll('button,a[href],input,[tabindex="0"]')].filter(el => el.getClientRects().length);
+    const first = controls[0], last = controls[controls.length - 1];
+    if (e.shiftKey && (document.activeElement === first || document.activeElement === dialog)) {
+      e.preventDefault(); last?.focus();
+    } else if (!e.shiftKey && document.activeElement === last) {
+      e.preventDefault(); first?.focus();
+    }
+  }
+});
 const studyReturnParams = new URLSearchParams(location.search);
 function shouldReturnToTimeline() {
   return studyReturnParams.get('from') === 'timeline';
@@ -902,6 +947,7 @@ function returnToTimeline() {
 function showTopic(id) {
   const t = T[id];
   if (!t) return;
+  dialogTrigger = document.activeElement;
   markTopicOpened(id);
 
   // Set header
@@ -939,11 +985,15 @@ function showTopic(id) {
   // Open popup
   document.getElementById('tpopupOverlay').classList.add('show');
   document.getElementById('tpopup').classList.add('show');
+  body.scrollTop = 0;
+  bar.scrollLeft = 0;
+  syncDialogState();
+  document.getElementById('tpopup').focus({preventScroll:true});
 
   // Highlight nav item
   document.querySelectorAll('.ni').forEach(el => el.classList.remove('on'));
   const active = document.querySelector(`.ni[data-id="${id}"]`);
-  if (active) { active.classList.add('on'); active.scrollIntoView({block:'nearest'}); }
+  if (active) active.classList.add('on');
 
 
 }
@@ -955,6 +1005,7 @@ function closeTopic() {
   }
   document.getElementById('tpopupOverlay').classList.remove('show');
   document.getElementById('tpopup').classList.remove('show');
+  syncDialogState();
 }
 
 function switchTab(id, i) {
@@ -963,17 +1014,44 @@ function switchTab(id, i) {
   panels.forEach((p,j) => p.className = 'tp' + (j===i?' on':''));
   btns.forEach((b,j) => b.className = 'tbtn' + (j===i?' on':''));
   activeTab[id] = i;
+  document.getElementById('tbody').scrollTop = 0;
+  btns[i]?.scrollIntoView({block:'nearest',inline:'nearest'});
 }
 
 // ── SEARCH ──
+let preSearchOpen = null;
 function filterNav(q) {
-  const s = q.toLowerCase();
+  const s = q.trim().toLowerCase();
+  if (s && !preSearchOpen) preSearchOpen = NAV.filter(comp => !document.getElementById('cg'+comp.id).classList.contains('closed')).map(comp => comp.id);
+  let count = 0;
   document.querySelectorAll('.ni').forEach(el => {
     const id = el.dataset.id;
     const t = T[id];
     const match = !s || (t && (t.label.toLowerCase().includes(s) || t.tag.toLowerCase().includes(s)));
     el.classList.toggle('hid', !match);
+    if (match) count++;
   });
+  document.querySelectorAll('#nav .sl').forEach(label => {
+    let next = label.nextElementSibling;
+    let hasMatch = false;
+    while (next && !next.classList.contains('sl')) {
+      if (next.classList.contains('ni') && !next.classList.contains('hid')) hasMatch = true;
+      next = next.nextElementSibling;
+    }
+    label.hidden = !!s && !hasMatch;
+  });
+  const restoreOpen = preSearchOpen || NAV.filter(comp => !document.getElementById('cg'+comp.id).classList.contains('closed')).map(comp => comp.id);
+  NAV.forEach(comp => {
+    const group = document.getElementById('cg'+comp.id);
+    const head = document.querySelector(`.comp-header[data-comp="c${comp.id}"]`);
+    const hasMatch = !s || !!group.querySelector('.ni:not(.hid)');
+    head.hidden = !hasMatch;
+    group.hidden = !hasMatch;
+    const shouldOpen = s ? hasMatch : restoreOpen.includes(comp.id);
+    if (group.classList.contains('closed') === shouldOpen) toggleComp(comp.id);
+  });
+  document.getElementById('searchStatus').textContent = s ? `${count} topic${count === 1 ? '' : 's'} found` : '';
+  if (!s) preSearchOpen = null;
 }
 
 // ── FINALS GUIDE ──
@@ -992,7 +1070,7 @@ function buildFinals() {
     sec.id = 'fs'+k;
     let html = `<div class="fi">${f.intro}</div>`;
     f.qs.forEach((qa, j) => {
-      html += `<div class="ac"><button class="ab" onclick="toggleAcc(this)"><span class="qn">Q${j+1}</span><span class="qt">${qa[0]}</span><span class="ach">▼</span></button><div class="ad"><p>${qa[1]}</p></div></div>`;
+      html += `<div class="ac"><button class="ab" aria-expanded="false" onclick="toggleAcc(this)"><span class="qn">Q${j+1}</span><span class="qt">${qa[0]}</span><span class="ach">▼</span></button><div class="ad"><p>${qa[1]}</p></div></div>`;
     });
     sec.innerHTML = html;
     fbody.appendChild(sec);
@@ -1002,18 +1080,28 @@ function buildFinals() {
 function showFTab(k) {
   document.querySelectorAll('.ftab').forEach(t => t.classList.remove('on'));
   document.querySelectorAll('.fs').forEach(s => s.classList.remove('on'));
-  event.target.classList.add('on');
+  const tab = document.querySelectorAll('.ftab')[Number(k) - 1];
+  tab.classList.add('on');
+  tab.scrollIntoView({block:'nearest',inline:'nearest'});
   document.getElementById('fs'+k).classList.add('on');
+  document.getElementById('fbody').scrollTop = 0;
 }
 
 function toggleAcc(btn) {
   btn.classList.toggle('open');
+  btn.setAttribute('aria-expanded', String(btn.classList.contains('open')));
   btn.nextElementSibling.classList.toggle('open');
 }
 
-function openFinals() { document.getElementById('fo').classList.add('show'); }
+function openFinals() {
+  dialogTrigger = document.activeElement;
+  document.getElementById('fo').classList.add('show');
+  syncDialogState();
+  document.querySelector('.fp').focus({preventScroll:true});
+}
 function closeFinals(e) {
   if (!e || e.target === document.getElementById('fo')) document.getElementById('fo').classList.remove('show');
+  syncDialogState();
 }
 
 // ── THEME ──
@@ -1030,6 +1118,10 @@ function updateTabFade() {
 }
 document.getElementById('tabsbar').addEventListener('scroll', updateTabFade);
 window.addEventListener('resize', updateTabFade);
+window.addEventListener('resize', () => {
+  document.querySelector('.tpopup.show .tbtn.on')?.scrollIntoView({block:'nearest',inline:'nearest'});
+  document.querySelector('.fo.show .ftab.on')?.scrollIntoView({block:'nearest',inline:'nearest'});
+});
 function applyTheme(light) {
   document.documentElement[light?'removeAttribute':'setAttribute']('data-theme','dark');
   thb.innerHTML = light ? '🌙  Dark Mode' : '☀️  Light Mode';
@@ -1047,13 +1139,17 @@ buildMainAccordions();
 buildFinals();
 pickTotopic();
 updateTopicProgressUI();
-if (location.hash === '#review-guide') {
-  openFinals();
-} else if (/^#c[1-4]$/.test(location.hash)) {
-  scrollToComp(location.hash.slice(1));
-} else if (T[location.hash.slice(1)]) {
-  showTopic(location.hash.slice(1));
+function openRequestedSection() {
+  if (location.hash === '#review-guide') {
+    openFinals();
+  } else if (/^#c[1-4]$/.test(location.hash)) {
+    scrollToComp(location.hash.slice(1));
+  } else if (T[location.hash.slice(1)]) {
+    showTopic(location.hash.slice(1));
+  }
 }
+window.addEventListener('hashchange', openRequestedSection);
+openRequestedSection();
 </script>
 </body>
 </html>
